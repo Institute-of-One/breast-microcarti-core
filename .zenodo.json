@@ -1,5 +1,5 @@
 {
-  "title": "Ultrasound microcalcification cluster imaging: the preprocessing clip removes localizable information",
+  "title": "Ultrasound microcalcification cluster imaging: dynamic-range truncation, not the acoustics, dissociates detection from localization",
   "upload_type": "software",
   "version": "0.2.0",
   "publication_date": "2026-11-18",

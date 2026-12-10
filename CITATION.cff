@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the versioned software archive and associated study."
 type: software
-title: "Ultrasound microcalcification cluster imaging: the preprocessing clip removes localizable information"
+title: "Ultrasound microcalcification cluster imaging: dynamic-range truncation, not the acoustics, dissociates detection from localization"
 authors:
   - family-names: Yamamoto
     given-names: Shuji
