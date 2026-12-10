@@ -136,7 +136,32 @@ def _blockers(from_checks, archive_findings):
 def main() -> int:
     v = revision_values()
     release, missing = release_check()
+
+    # manuscript.md is generated from manuscript.template.md, and nothing in
+    # this chain regenerated it: build_documents renders markdown to .docx and
+    # assemble_manuscript is what resolves the placeholders. So recording the
+    # issued DOI in release.json left the cover letter citing the new archive
+    # and the manuscript still citing the previous one, with the packaged .docx
+    # faithfully matching the stale markdown and passing its own title check.
+    subprocess.run([sys.executable, str(P / "assemble_manuscript.py")],
+                   check=True, cwd=str(P), stdout=subprocess.DEVNULL)
+
     manuscript = (P / "manuscript.md").read_text(encoding="utf-8")
+    for value in (release["cited_tag"], release["cited_version_doi"]):
+        if value not in manuscript:
+            raise SystemExit(
+                "manuscript.md does not cite %s, which paper/release.json "
+                "names as the archive the data-availability statement "
+                "promises. It was regenerated from manuscript.template.md a "
+                "moment ago, so the template is where the wrong value is: "
+                "look for a DOI or tag typed in place of a marker." % value)
+    for superseded in release["issued_version_dois"].values():
+        if superseded in release["cited_version_doi"]:
+            continue
+        if superseded in manuscript:
+            raise SystemExit(
+                "manuscript.md still cites %s, a superseded version DOI"
+                % superseded)
     OUT.mkdir(exist_ok=True)
 
     bullets = highlights(v)

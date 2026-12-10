@@ -3,14 +3,15 @@
   "concept_doi": "10.5281/zenodo.24329145",
   "cited_tag": "v0.2.1",
   "release_date": "2026-12-10",
-  "cited_version_doi": "https://doi.org/10.5281/zenodo.25034088",
-  "cited_version_doi_issued_for": "v0.2.0",
+  "cited_version_doi": "https://doi.org/10.5281/zenodo.25051715",
+  "cited_version_doi_issued_for": "v0.2.1",
   "archive_title": "Ultrasound microcalcification cluster imaging: dynamic-range truncation, not the acoustics, dissociates detection from localization",
   "archive_description": "<p>Exploratory physics-simulated ultrasound microcalcification cluster study. Saved-result reproducibility software and numerical outputs compare direct ultrasound, conventional enhancement and an ultrasound-plus-learned-occupancy-map pathway. Detection and localization dissociate, and the analyses added after review identify the cause: a prespecified truncation of the normalized score amplitude to [-5, 5], applied before learning, removes localizable information that the simulated measurement carried, while detection metrics for that condition stay perfect. Five local maxima of the same unclipped input match 239 of 300 particles where the learned map matched none, and retraining once without the truncation recovers 191 of 300. No actual X-ray training teacher, clinical ultrasound validation or fundamental-limit proof is claimed. Recorded experimental compute for the original study is approximately 17.18 + U device-hours, with unrecorded interrupted computation U unknown; the post-review analyses are ledgered separately at 0.33 device-hours plus one additional training run. Code MIT; original documentation/results/figures CC BY 4.0. Figure 1 is adapted from Loizidou et al., dataset version 3, DOI 10.5281/zenodo.14859694, CC BY 4.0; original clinical DICOM excluded. See repository provenance and licensing.</p>",
   "archive_keywords": ["ultrasound", "microcalcification", "localization",
                        "dynamic range", "reproducibility"],
   "issued_version_dois": {"v0.1.0": "10.5281/zenodo.24329146",
-                          "v0.2.0": "10.5281/zenodo.25034088"},
+                          "v0.2.0": "10.5281/zenodo.25034088",
+                          "v0.2.1": "10.5281/zenodo.25051715"},
   "cited_release_export": ".cache/public-release-v0.1.0",
   "source_of_dois": "The concept DOI is stable and is written into the archive. A version DOI does not exist until Zenodo archives the release, so it cannot be written inside that release; it is recorded here, in cited_version_doi, and cited_version_doi_issued_for names the tag it was issued for. The gate refuses when that is not the tag the manuscript cites.",
   "must_contain": [
@@ -33,7 +34,7 @@
     "no public release or journal submission has been performed"
   ],
   "published_from": "The export directory is a git checkout of the public repository and is what becomes both the GitHub tree and the Zenodo archive, so a file missing from it is missing from both. Per docs/RELEASE_HANDOFF_20261118.md the parent research tree is deliberately left with no remote and must never be pushed: it holds private review and author-coordination history, and its history is unrelated to the public one. Public maintenance happens in the checkout.",
-  "known_gap": "Open as of 2026-12-10. v0.2.0 is published (10.5281/zenodo.25034088) and contains every analysis the manuscript describes, but its own metadata files were committed after the tag was cut, so the archive and the Zenodo record both describe v0.1.0, its CITATION.cff points readers at v0.1.0's DOI, its README states that no DOI had been issued, and its manuscript source predates the title. v0.2.1 corrects all of it. Until v0.2.1 is tagged, released and its DOI recorded here, the gate refuses and the manuscript must not be submitted.",
+  "known_gap": "Closed on 2026-12-10. v0.2.1 is published and archived as 10.5281/zenodo.25051715, and this time the record reports version 0.2.1 with the current title and the day of the tag, because .zenodo.json was generated from this file before the tag existed. GitHub Actions ran the CPU check on the tag: 60 pinned files verified, post-review analyses PASS. v0.2.0 (10.5281/zenodo.25034088) remains published and is superseded; its record's version and title were corrected afterwards, but the files inside its archive still carry the previous title and a CITATION.cff naming v0.1.0's DOI, which is why the manuscript cites v0.2.1 and not it. Submission is still blocked by the IoO publication gate, which is a separate matter from this archive.",
   "requires_user_approval": "Publishing to GitHub and minting a Zenodo DOI are outward-facing actions. They are not performed automatically by any script here.",
   "check_is_against": "the cited tag in the publishing checkout, and whether that tag has reached the public remote, not the checkout's working directory: staging a release fills the working directory while nothing has been published, and committing to the branch tip does not change what an already-cut tag archived."
 }
