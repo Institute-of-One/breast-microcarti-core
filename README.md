@@ -2,6 +2,7 @@
 
 GitHub: https://github.com/Institute-of-One/breast-microcarti-core
 
+Version DOI (v0.2.0, cited by the manuscript): https://doi.org/10.5281/zenodo.25034088
 Version DOI (v0.1.0): https://doi.org/10.5281/zenodo.24329146
 
 Concept DOI: https://doi.org/10.5281/zenodo.24329145
