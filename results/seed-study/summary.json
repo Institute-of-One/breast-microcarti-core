@@ -1,0 +1,287 @@
+{
+  "question": "does the matched-particle contrast between 1 MHz full-view 20 dB and 40 dB survive a change of training seed? Reviewer #2, major comment 1, RPTE-D-26-00671, 2026-12-06",
+  "held_fixed": "phantoms, acquisitions, splits, train-only normalisation, architecture, Adam 0.001, batch 8, 30 epochs, validation-best checkpoint, threshold 0.5, 150 um matching radius",
+  "varied": "torch and numpy seed, which sets initialisation and minibatch order",
+  "seeds_fixed_before_running": [
+    20261115,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "conditions": [
+    "1 MHz full 20 dB",
+    "1 MHz limited 20 dB",
+    "1 MHz full 40 dB",
+    "1 MHz limited 40 dB",
+    "3 MHz full 20 dB",
+    "3 MHz limited 20 dB",
+    "3 MHz full 40 dB",
+    "3 MHz limited 40 dB"
+  ],
+  "published_single_seed": {
+    "seed": 20261115,
+    "matched": [
+      79,
+      142,
+      0,
+      12,
+      0,
+      0,
+      268,
+      41
+    ],
+    "truth": [
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300
+    ],
+    "false_candidates": [
+      135,
+      42,
+      1451,
+      724,
+      0,
+      1,
+      1,
+      1
+    ]
+  },
+  "harness_reproduces_the_published_seed": true,
+  "per_seed": {
+    "20261115": {
+      "matched": [
+        79,
+        142,
+        0,
+        12,
+        0,
+        0,
+        268,
+        41
+      ],
+      "truth": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ],
+      "false_candidates": [
+        135,
+        42,
+        1453,
+        724,
+        0,
+        1,
+        1,
+        1
+      ],
+      "best_validation_loss": 0.5203991803858016
+    },
+    "1": {
+      "matched": [
+        46,
+        68,
+        0,
+        12,
+        0,
+        0,
+        129,
+        33
+      ],
+      "truth": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ],
+      "false_candidates": [
+        203,
+        145,
+        833,
+        682,
+        0,
+        0,
+        30,
+        32
+      ],
+      "best_validation_loss": 0.5473072760634952
+    },
+    "2": {
+      "matched": [
+        25,
+        73,
+        0,
+        6,
+        0,
+        0,
+        274,
+        101
+      ],
+      "truth": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ],
+      "false_candidates": [
+        163,
+        94,
+        579,
+        529,
+        0,
+        6,
+        4,
+        13
+      ],
+      "best_validation_loss": 0.5605602279305458
+    },
+    "3": {
+      "matched": [
+        1,
+        19,
+        0,
+        2,
+        0,
+        0,
+        39,
+        26
+      ],
+      "truth": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ],
+      "false_candidates": [
+        197,
+        150,
+        664,
+        538,
+        0,
+        0,
+        79,
+        15
+      ],
+      "best_validation_loss": 0.5019884920782514
+    },
+    "4": {
+      "matched": [
+        61,
+        110,
+        0,
+        21,
+        0,
+        0,
+        256,
+        112
+      ],
+      "truth": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ],
+      "false_candidates": [
+        132,
+        54,
+        721,
+        860,
+        0,
+        3,
+        10,
+        11
+      ],
+      "best_validation_loss": 0.549697278936704
+    },
+    "5": {
+      "matched": [
+        12,
+        68,
+        0,
+        1,
+        0,
+        0,
+        59,
+        42
+      ],
+      "truth": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ],
+      "false_candidates": [
+        239,
+        77,
+        291,
+        467,
+        0,
+        2,
+        51,
+        21
+      ],
+      "best_validation_loss": 0.5317083886928029
+    }
+  },
+  "key_cells": {
+    "1 MHz, full view, 20 dB": {
+      "condition_index": 0,
+      "matched_by_seed": [
+        79,
+        46,
+        25,
+        1,
+        61,
+        12
+      ],
+      "min": 1,
+      "max": 79,
+      "truth": 300
+    },
+    "1 MHz, full view, 40 dB": {
+      "condition_index": 2,
+      "matched_by_seed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 0,
+      "truth": 300
+    }
+  }
+}

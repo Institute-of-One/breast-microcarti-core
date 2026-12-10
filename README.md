@@ -1,85 +1,47 @@
-# Ultrasound microcalcification cluster imaging: detection and localization
+# Public release status (18 November 2026)
 
-Saved-result reproducibility companion to **Detection and localization dissociation
-in physics simulated ultrasound imaging of microcalcification clusters**.
+GitHub: https://github.com/Institute-of-One/breast-microcarti-core
 
-Version: **0.1.0**. Author: Shuji Yamamoto, Institute of One, LISIT Co., Ltd.,
-Tokyo 150-0044, Japan. ORCID: https://orcid.org/0000-0001-9211-1071 .
+Version DOI (v0.1.0): https://doi.org/10.5281/zenodo.24329146
 
-## Scope and findings
+Concept DOI: https://doi.org/10.5281/zenodo.24329145
 
-This exploratory computational study compares direct ultrasound, conventional
-enhancement, and a two-channel ultrasound-plus-learned-occupancy-map pathway
-(X-ray-style SR). No actual mammogram is used as model input or training teacher.
-There are 480 synthetic phantoms and eight acquisition/noise conditions, producing
-3,840 reconstructed maps. Splits are disjoint by phantom. These are 2D simulations,
-not clinical validation, FWI, or a proof of a fundamental detectability limit.
+Public software/results release authorized and completed. The manuscript was submitted to Radiological Physics and Technology on 18 November 2026 and rejected after review on 6 December 2026; it is being prepared for Ultrasonics (Elsevier). The following notes include historical pilot stages.
 
-At 1 MHz/full-view/40 dB reference SNR, all 60 positive test phantoms were detected
-but no particle was correctly localized at the audited thresholds. At 3 MHz under
-the corresponding favorable condition, 268/300 particles were matched, with one
-unmatched candidate across 90 images. Detection, configuration classification,
-localization and false structures therefore require separate, joint assessment.
-SR superiority is not assumed: direct configuration classification outperformed
-the SR pathway in the favorable condition. Post-hoc analyses reuse consumed test
-outputs and are exploratory. Higher reference SNR was not uniformly beneficial.
+# Ultrasound microcalcification cluster study
 
-## Reproduce saved summaries on CPU
+Current status 10 December 2026: all 480 phantoms, 3840 images and three AI pathways completed. The manuscript reports detection, geometric classification and particle-localization dissociation, with exploratory saved-result analyses, and now identifies the cause: the shared [-5, 5] preprocessing clip, not the measurement. Peak detection on the unclipped input recovers 239 of 300 particles where the learned map matched none, and retraining once without the clip recovers 191 of 300 (peak_baseline.py, clip_ablation.py, seed_study.py). These are computational results and do not establish clinical replacement of mammography or a physical detectability bound. No additional GPU work is authorized.
 
-Use a separate environment with Python 3.14 and the pinned dependencies:
+Author: Shuji Yamamoto, Institute of One, LISIT Co., Ltd., Tokyo150-0044, Japan. ORCID0000-0001-9211-1071. Contact yamamoto@lisit.jp.
 
-```sh
-python -m pip install -r requirements.txt
-python -m unittest test_publication_task_audit.py -v
-python tools/check_saved_release.py
-```
+Software is MIT licensed. Original documentation, numerical outputs and figures use CC BY4.0; the adapted public clinical figure has separate original attribution in paper/FIGURE_PROVENANCE.md. Original clinical DICOM files are not redistributed. The study has no issued public repository/version DOI yet; no public release or journal submission has been performed.
 
-The last command re-derives the paired detection/localization audit from saved .npy arrays, compares every field except the timestamp, then runs the numerical figure/table generation path in a
-temporary copy, checks both generated table JSON files byte-for-byte against
-the archived outputs (24 supplementary S1 rows and 72 S2 rows), and verifies
-that all generated numerical figures are nonempty. It does not train models,
-run GPU reconstruction, download clinical images, or change the saved ledger.
-GitHub Actions executes these CPU checks. Check the actual Actions run status.
+For saved-result reproducibility use paper/Online_Resource_2.zip and its REPRODUCING.txt. Scientific results remain unchanged. Experimental accounting is approximately17.18+U device-hours, where the interrupted duration U is unknown; exact24-device-hour compliance is not asserted. The research candidate remains unnumbered.
 
-The release contains saved predictions, localization counts, evaluation results,
-phantom definitions, physics/reconstruction/training source and provenance.
-Raw RF/reconstructed image arrays and trained checkpoints are excluded; full
-simulation/model retraining is not reproduced by the CPU commands. PyTorch
-would be required for new training and is not installed by requirements.txt.
-The inherited experimental resource account is approximately **17.18 + U device-hours**;
-U is unrecorded interrupted-phase computation, not zero. Compliance with the
-24 device-hour experimental ceiling cannot be established exactly.
+## Historical pilot progress
 
-## Clinical context and licensing
+The following entries describe earlier stages and do not supersede the current status above.
 
-Code: MIT, see LICENSE. Original documentation, numerical outputs and Figures 2–4:
-CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
-Figure 1 adapts a real public clinical mammogram and source annotation by
-Kosmia Loizidou, Galateia Skouroumouni, Christos Nikolaou and Costas Pitris,
-Breast Micro-Calcifications Dataset with Precisely Annotated Sequential Mammograms,
-version 3, https://doi.org/10.5281/zenodo.14859694 , CC BY 4.0.
-Changes: windowing, cropping, scale bar and panel/ROI labels. See
-paper/FIGURE_PROVENANCE.md and paper/sources/clinical-illustration-provenance.json.
-It was used only for explanation, never training, selection or evaluation; no
-paired clinical ultrasound is assumed. The original clinical DICOM is excluded.
-The optional acquisition/display source is included for provenance inspection;
-it is not part of the offline CPU test and requires additional pydicom/Pillow
-and access to the original dataset for execution.
+# Breast microcalcification USCT feasibility pilot
 
-No credentials, private AI review records or author-approval records are included.
-This software is for research and does not establish a clinical alternative to
-mammography. The journal manuscript has not been submitted.
+新規IoO研究候補、番号未割当。臨床代替性を検証する研究ではありません。
 
-Historical status fields inside frozen analysis JSON/source describe the original execution time. They are retained unchanged for provenance and do not represent current review/publication status. The original submission-package builder is supplied as historical source; use the CPU commands above for this public release.
+- [成立性計画](docs/FEASIBILITY.md)
+- [実行前の固定仕様・物性・ライセンス・出典](docs/SPECIFICATION.md)
+- [成立性判定：縮小・再設計](docs/FEASIBILITY_RESULT.md)
+- [クラスター分布とROIを中心とする研究設計](docs/RESEARCH_DESIGN.md)
+- [US単独入力＋X-ray風超解像・強調：次の最小実験v2](docs/NEXT_MINIMUM_EXPERIMENT.md)
+- [対応付き公開データ確認：BCMID／KAU-BCMD](docs/PAIRED_DATA_AUDIT.md)
+- [v2実行後の成立性判定：AI比較前で技術保留](docs/V2_FEASIBILITY_RESULT.md)
+- [RTX3080 GPU benchmark：1枚の精度・速度は通過](docs/GPU_BENCHMARK_RESULT.md)
+- [JSRT指定サイト・miniJSRT超解像データ調査](docs/JSRT_DATA_AUDIT.md)
 
-Associated dataset article: Loizidou K, Skouroumouni G, Pitris C, Nikolaou C. Digital subtraction of temporally sequential mammograms for improved detection and classification of microcalcifications. European Radiology Experimental. 2021;5(1):40. https://doi.org/10.1186/s41747-021-00238-w .
+pilot-v1は主96条件・感度128条件・収束24確認を完了。既知背景の2D円柱モデルに条件付けた結果であり、臨床的検出限界ではありません。v2は超音波単独の検出・配置分類、MGは学習・検証参照、X-ray風SR mapを強調表示とAI解析の比較経路とする方向です。
 
-The saved audit accepts --reproduce-saved solely for offline CPU verification, retaining its five-minute per-run cap while bypassing the historical experiment deadline. Experimental GPU entry points keep their original deadline and resource checks. Running generation scripts in place appends to the historical ledger; use tools/check_saved_release.py to preserve it. Frozen final-tests.json is a historical 24-test execution receipt; current CI runs the two named audit tests and saved-result regeneration, not the historical GPU-related suite. audit_bcmid.py is included as the RemoteZip dependency of the optional clinical illustration downloader; its separate dataset eligibility audit is not used in this study.
+v2実行ではBCMIDのCC BY 4.0・公開表・ZIP目録を確認し、対応付き微小石灰化真値はゲート未達。合成クラスター8条件の相互散乱と代表4条件の収束を検査しました。正確な画像生成の現CPU実装は内枠超過の見積りとなり、US直接／通常強調／X-ray風SRの3経路学習・評価は未実施です。技術保留をUS／AIの無効と解釈しません。独立AIレビュー・独立物理検証は未実施。外部AI送信・公開は未承認です。
 
-## Archived software citation
+v2の実行証拠はresults/pilot-v2/summary.json、検査は`python verify_v2.py`。`audit_bcmid.py`は公開metadataのみを取得します。現在の資源ゲート判断を確認せず、全例生成や計測benchmarkを反復しないでください。
 
-Version DOI (v0.1.0): https://doi.org/10.5281/zenodo.24329146 .
+その後のGPU再試行では、RTX3080で128×128の1枚を54.57秒で再構成し、CPU参照16点との誤差は5%以内、VRAM予約最大3.26 GiBでした。全例を約14.55 GPU時間と見積もるため、残余内枠約2時間での3経路AI比較は未実施です。証拠はresults/gpu-benchmark/summary.json、検査は`python verify_gpu.py`（CUDA必須、21件成功）。GPU benchmark画像はmatched-filter scoreでありAI／超解像出力ではありません。JSRT案内先のMGデータと胸部X線SR教材を確認しましたが、今回のpaired US参照は追加できていません。
 
-Concept DOI (all versions): https://doi.org/10.5281/zenodo.24329145 .
-
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24329145.svg)](https://doi.org/10.5281/zenodo.24329145)
+再現（インストール済み依存が必要）：`python verify.py`、`python pilot.py --output results/new-run`、`python plot_results.py`。pilotは仕様hashと期限を検査し、既存結果の上書きを拒否します。plot_results.pyは正本results/pilot-v1を描画します。

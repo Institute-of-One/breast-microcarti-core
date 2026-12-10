@@ -1,0 +1,19 @@
+{
+  "why": "The figure builders name their output by content, not by number, so that the order can be decided when the manuscript is assembled. This file is that decision, and it is the single place it is recorded: assemble_manuscript checks the captions against it and build_documents places the images from it, so a renumbering cannot leave one of them behind.",
+  "order": [
+    "Figure1",
+    "Figure2",
+    "Figure3",
+    "Figure4",
+    "maps-and-images",
+    "the-clip"
+  ],
+  "submission_names": {
+    "Figure1": "fig1",
+    "Figure2": "fig2",
+    "Figure3": "fig3",
+    "Figure4": "fig4",
+    "maps-and-images": "fig5",
+    "the-clip": "fig6"
+  }
+}

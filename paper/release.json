@@ -1,0 +1,22 @@
+{
+  "why": "The data-availability statement promises an archive. This file is the single place that says which archive, so the manuscript cannot drift from it, and it lists the scripts the archive must contain for the paper's analyses to be reproducible. assemble_manuscript checks the archived export against must_contain and records the result in data/manuscript-checks.json; the submission gate refuses while the check fails.",
+  "concept_doi": "10.5281/zenodo.24329145",
+  "cited_tag": "v0.1.0",
+  "cited_version_doi": "https://doi.org/10.5281/zenodo.24329146",
+  "cited_release_export": ".cache/public-release-v0.1.0",
+  "source_of_dois": ".cache/public-release-v0.1.0/CITATION.cff",
+  "must_contain": [
+    "seed_study.py",
+    "peak_baseline.py",
+    "clip_ablation.py",
+    "export_map_panels.py",
+    "paper/build_revision_figures.py",
+    "paper/revision_numbers.py",
+    "paper/add_references.py",
+    "paper/assemble_manuscript.py",
+    "paper/manuscript.template.md"
+  ],
+  "published_from": "The export directory is a git checkout of the public repository and is what becomes both the GitHub tree and the Zenodo archive, so a file missing from it is missing from both. Per docs/RELEASE_HANDOFF_20261118.md the parent research tree is deliberately left with no remote and must never be pushed: it holds private review and author-coordination history, and its history is unrelated to the public one. Public maintenance happens in the checkout.",
+  "known_gap": "v0.1.0 was cut on 2026-11-18, before peer review, and the public repository has not changed since. It contains none of the analyses added in Section 2.7, so neither the data-availability statement nor the cover letter's sentence about public code is true of the revision yet. A new export, a new GitHub publication and a new Zenodo version DOI are required before submission, after which cited_tag, cited_version_doi and cited_release_export must be updated to the new release.",
+  "requires_user_approval": "Publishing to GitHub and minting a Zenodo DOI are outward-facing actions. They are not performed automatically by any script here."
+}

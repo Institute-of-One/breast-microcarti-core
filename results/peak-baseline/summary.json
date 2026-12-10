@@ -1,0 +1,278 @@
+{
+  "figure_panels": {
+    "phantom_id": 163,
+    "pattern": "line",
+    "selection_rule": "lowest-id held-out phantom of the line pattern, fixed before viewing",
+    "clip_low": -5,
+    "clip_high": 5,
+    "conditions": {
+      "0": "1 MHz full 20 dB",
+      "2": "1 MHz full 40 dB"
+    }
+  },
+  "written_utc": "2026-12-10T04:29:23.694318+00:00",
+  "question": "are usable localization cues already present in the input score images, before the learned candidate map? Reviewer #2, major comment 2, RPTE-D-26-00671",
+  "baseline": "strongest local maxima of the normalised matched-filter score image, 5-pixel neighbourhood, crossed two ways: clipped vs unclipped is whether the [-5, 5] clip of section 2.4 is applied, and oracle vs budget is whether the baseline may place five peaks per image, the true particle count the learned map is never told, or exactly as many as the learned map produced on that same image, so that neither side is paid in candidates",
+  "clipped_is_what_the_pathway_receives": true,
+  "matching_rule": "the published one-to-one 150 um assignment, imported from evaluate_full_study",
+  "learned_map_counts_read_from": "results/full-study/sr-localization-counts.npy",
+  "trained_anything": false,
+  "per_condition": {
+    "1 MHz full 20 dB": {
+      "true_particles": 300,
+      "learned_map_matched": 79,
+      "learned_map_candidates": 214,
+      "percent_pixels_at_clip_ceiling": 0.6,
+      "percent_pixels_at_clip_floor": 0.0,
+      "median_unclipped_maximum": 7.0,
+      "clipped_oracle": {
+        "matched": 69,
+        "candidates": 300,
+        "minus_learned_map": -10,
+        "median_distance_um": 131.6
+      },
+      "clipped_budget": {
+        "matched": 58,
+        "candidates": 214,
+        "minus_learned_map": -21,
+        "median_distance_um": 134.6
+      },
+      "unclipped_oracle": {
+        "matched": 223,
+        "candidates": 300,
+        "minus_learned_map": 144,
+        "median_distance_um": 61.7
+      },
+      "unclipped_budget": {
+        "matched": 193,
+        "candidates": 214,
+        "minus_learned_map": 114,
+        "median_distance_um": 47.4
+      }
+    },
+    "1 MHz limited 20 dB": {
+      "true_particles": 300,
+      "learned_map_matched": 142,
+      "learned_map_candidates": 184,
+      "percent_pixels_at_clip_ceiling": 0.0,
+      "percent_pixels_at_clip_floor": 0.0,
+      "median_unclipped_maximum": 4.1,
+      "clipped_oracle": {
+        "matched": 183,
+        "candidates": 300,
+        "minus_learned_map": 41,
+        "median_distance_um": 83.2
+      },
+      "clipped_budget": {
+        "matched": 154,
+        "candidates": 184,
+        "minus_learned_map": 12,
+        "median_distance_um": 65.3
+      },
+      "unclipped_oracle": {
+        "matched": 200,
+        "candidates": 300,
+        "minus_learned_map": 58,
+        "median_distance_um": 85.2
+      },
+      "unclipped_budget": {
+        "matched": 171,
+        "candidates": 184,
+        "minus_learned_map": 29,
+        "median_distance_um": 63.7
+      }
+    },
+    "1 MHz full 40 dB": {
+      "true_particles": 300,
+      "learned_map_matched": 0,
+      "learned_map_candidates": 1451,
+      "percent_pixels_at_clip_ceiling": 24.0,
+      "percent_pixels_at_clip_floor": 1.4,
+      "median_unclipped_maximum": 67.2,
+      "clipped_oracle": {
+        "matched": 0,
+        "candidates": 300,
+        "minus_learned_map": 0,
+        "median_distance_um": 2532.4
+      },
+      "clipped_budget": {
+        "matched": 0,
+        "candidates": 1451,
+        "minus_learned_map": 0,
+        "median_distance_um": 2523.3
+      },
+      "unclipped_oracle": {
+        "matched": 239,
+        "candidates": 300,
+        "minus_learned_map": 239,
+        "median_distance_um": 51.9
+      },
+      "unclipped_budget": {
+        "matched": 239,
+        "candidates": 1451,
+        "minus_learned_map": 239,
+        "median_distance_um": 1707.7
+      }
+    },
+    "1 MHz limited 40 dB": {
+      "true_particles": 300,
+      "learned_map_matched": 12,
+      "learned_map_candidates": 736,
+      "percent_pixels_at_clip_ceiling": 2.6,
+      "percent_pixels_at_clip_floor": 3.4,
+      "median_unclipped_maximum": 37.5,
+      "clipped_oracle": {
+        "matched": 2,
+        "candidates": 300,
+        "minus_learned_map": -10,
+        "median_distance_um": 987.7
+      },
+      "clipped_budget": {
+        "matched": 3,
+        "candidates": 736,
+        "minus_learned_map": -9,
+        "median_distance_um": 973.5
+      },
+      "unclipped_oracle": {
+        "matched": 229,
+        "candidates": 300,
+        "minus_learned_map": 217,
+        "median_distance_um": 53.3
+      },
+      "unclipped_budget": {
+        "matched": 233,
+        "candidates": 736,
+        "minus_learned_map": 221,
+        "median_distance_um": 957.7
+      }
+    },
+    "3 MHz full 20 dB": {
+      "true_particles": 300,
+      "learned_map_matched": 0,
+      "learned_map_candidates": 0,
+      "percent_pixels_at_clip_ceiling": 0.0,
+      "percent_pixels_at_clip_floor": 0.0,
+      "median_unclipped_maximum": 2.1,
+      "clipped_oracle": {
+        "matched": 10,
+        "candidates": 300,
+        "minus_learned_map": 10,
+        "median_distance_um": 2747.3
+      },
+      "clipped_budget": {
+        "matched": 0,
+        "candidates": 0,
+        "minus_learned_map": 0,
+        "median_distance_um": null
+      },
+      "unclipped_oracle": {
+        "matched": 10,
+        "candidates": 300,
+        "minus_learned_map": 10,
+        "median_distance_um": 2747.3
+      },
+      "unclipped_budget": {
+        "matched": 0,
+        "candidates": 0,
+        "minus_learned_map": 0,
+        "median_distance_um": null
+      }
+    },
+    "3 MHz limited 20 dB": {
+      "true_particles": 300,
+      "learned_map_matched": 0,
+      "learned_map_candidates": 1,
+      "percent_pixels_at_clip_ceiling": 0.0,
+      "percent_pixels_at_clip_floor": 0.0,
+      "median_unclipped_maximum": 2.1,
+      "clipped_oracle": {
+        "matched": 2,
+        "candidates": 300,
+        "minus_learned_map": 2,
+        "median_distance_um": 2689.5
+      },
+      "clipped_budget": {
+        "matched": 0,
+        "candidates": 1,
+        "minus_learned_map": 0,
+        "median_distance_um": 4365.1
+      },
+      "unclipped_oracle": {
+        "matched": 2,
+        "candidates": 300,
+        "minus_learned_map": 2,
+        "median_distance_um": 2689.5
+      },
+      "unclipped_budget": {
+        "matched": 0,
+        "candidates": 1,
+        "minus_learned_map": 0,
+        "median_distance_um": 4365.1
+      }
+    },
+    "3 MHz full 40 dB": {
+      "true_particles": 300,
+      "learned_map_matched": 268,
+      "learned_map_candidates": 269,
+      "percent_pixels_at_clip_ceiling": 0.1,
+      "percent_pixels_at_clip_floor": 0.0,
+      "median_unclipped_maximum": 5.5,
+      "clipped_oracle": {
+        "matched": 201,
+        "candidates": 300,
+        "minus_learned_map": -67,
+        "median_distance_um": 45.1
+      },
+      "clipped_budget": {
+        "matched": 178,
+        "candidates": 269,
+        "minus_learned_map": -90,
+        "median_distance_um": 44.9
+      },
+      "unclipped_oracle": {
+        "matched": 300,
+        "candidates": 300,
+        "minus_learned_map": 32,
+        "median_distance_um": 31.3
+      },
+      "unclipped_budget": {
+        "matched": 269,
+        "candidates": 269,
+        "minus_learned_map": 1,
+        "median_distance_um": 31.1
+      }
+    },
+    "3 MHz limited 40 dB": {
+      "true_particles": 300,
+      "learned_map_matched": 41,
+      "learned_map_candidates": 42,
+      "percent_pixels_at_clip_ceiling": 0.0,
+      "percent_pixels_at_clip_floor": 0.0,
+      "median_unclipped_maximum": 3.2,
+      "clipped_oracle": {
+        "matched": 233,
+        "candidates": 300,
+        "minus_learned_map": 192,
+        "median_distance_um": 49.8
+      },
+      "clipped_budget": {
+        "matched": 42,
+        "candidates": 42,
+        "minus_learned_map": 1,
+        "median_distance_um": 39.4
+      },
+      "unclipped_oracle": {
+        "matched": 233,
+        "candidates": 300,
+        "minus_learned_map": 192,
+        "median_distance_um": 49.8
+      },
+      "unclipped_budget": {
+        "matched": 42,
+        "candidates": 42,
+        "minus_learned_map": 1,
+        "median_distance_um": 39.4
+      }
+    }
+  }
+}

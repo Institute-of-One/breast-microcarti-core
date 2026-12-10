@@ -1,0 +1,1495 @@
+[
+ {
+  "doi": "10.1117/12.2007653",
+  "status": "VERIFIED_CROSSREF",
+  "title": [
+   "Detecting breast microcalcifications using super-resolution ultrasound imaging: a clinical study"
+  ],
+  "author": [
+   {
+    "given": "Lianjie",
+    "family": "Huang",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Yassin",
+    "family": "Labyed",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Kenneth",
+    "family": "Hanson",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Daniel",
+    "family": "Sandoval",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Jennifer",
+    "family": "Pohl",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Michael",
+    "family": "Williamson",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   }
+  ],
+  "journal": [
+   "SPIE Proceedings",
+   "Medical Imaging 2013: Ultrasonic Imaging, Tomography, and Therapy"
+  ],
+  "volume": "8675",
+  "issue": null,
+  "page": "86751O",
+  "article-number": null,
+  "published": {
+   "date-parts": [
+    [
+     2013,
+     3,
+     29
+    ]
+   ]
+  },
+  "published-print": {
+   "date-parts": [
+    [
+     2013,
+     3,
+     29
+    ]
+   ]
+  },
+  "published-online": null
+ },
+ {
+  "doi": "10.1117/1.JMI.8.6.065501",
+  "status": "VERIFIED_CROSSREF",
+  "title": [
+   "Impact of deep learning-based image super-resolution on binary signal detection"
+  ],
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-7990-1594",
+    "authenticated-orcid": false,
+    "given": "Xiaohui",
+    "family": "Zhang",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Univ. of Illinois"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Varun A.",
+    "family": "Kelkar",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Univ. of Illinois"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Jason",
+    "family": "Granstedt",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Univ. of Illinois"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-5629-2247",
+    "authenticated-orcid": false,
+    "given": "Hua",
+    "family": "Li",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Cancer Ctr. at Illinois, Univ. of Illinois"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-3192-4172",
+    "authenticated-orcid": false,
+    "given": "Mark A.",
+    "family": "Anastasio",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Univ. of Illinois"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "journal": [
+   "Journal of Medical Imaging"
+  ],
+  "volume": "8",
+  "issue": "06",
+  "page": "1-20",
+  "article-number": null,
+  "published": {
+   "date-parts": [
+    [
+     2021,
+     11,
+     16
+    ]
+   ]
+  },
+  "published-print": {
+   "date-parts": [
+    [
+     2021,
+     11,
+     16
+    ]
+   ]
+  },
+  "published-online": null
+ },
+ {
+  "doi": "10.1109/TMI.2021.3077857",
+  "status": "VERIFIED_CROSSREF",
+  "title": [
+   "On Hallucinations in Tomographic Image Reconstruction"
+  ],
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0001-8321-1142",
+    "authenticated-orcid": false,
+    "given": "Sayantan",
+    "family": "Bhadra",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Varun A.",
+    "family": "Kelkar",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Frank J.",
+    "family": "Brooks",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-3192-4172",
+    "authenticated-orcid": false,
+    "given": "Mark A.",
+    "family": "Anastasio",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "journal": [
+   "IEEE Transactions on Medical Imaging"
+  ],
+  "volume": "40",
+  "issue": "11",
+  "page": "3249-3260",
+  "article-number": null,
+  "published": {
+   "date-parts": [
+    [
+     2021,
+     11
+    ]
+   ]
+  },
+  "published-print": {
+   "date-parts": [
+    [
+     2021,
+     11
+    ]
+   ]
+  },
+  "published-online": null
+ },
+ {
+  "doi": "10.1002/mp.17710",
+  "status": "VERIFIED_CROSSREF",
+  "title": [
+   "Breast cancer detection from ultrasound computed tomography imaging using radiomic analysis: in silico trial"
+  ],
+  "author": [
+   {
+    "given": "Andres",
+    "family": "Vargas",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Escuela de Ingenierías Eléctrica, Electrónica y de Telecomunicaciones Universidad Industrial de Santander Bucaramanga Colombia"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Nicole",
+    "family": "Hernandez",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Tampere University Hospital Tampere Finland"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Ana B.",
+    "family": "Ramirez",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Escuela de Ingenierías Eléctrica, Electrónica y de Telecomunicaciones Universidad Industrial de Santander Bucaramanga Colombia"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Said",
+    "family": "Pertuz",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Escuela de Ingenierías Eléctrica, Electrónica y de Telecomunicaciones Universidad Industrial de Santander Bucaramanga Colombia"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "journal": [
+   "Medical Physics"
+  ],
+  "volume": "52",
+  "issue": "4",
+  "page": "2465-2474",
+  "article-number": null,
+  "published": {
+   "date-parts": [
+    [
+     2025,
+     2,
+     28
+    ]
+   ]
+  },
+  "published-print": {
+   "date-parts": [
+    [
+     2025,
+     4
+    ]
+   ]
+  },
+  "published-online": {
+   "date-parts": [
+    [
+     2025,
+     2,
+     28
+    ]
+   ]
+  }
+ },
+ {
+  "doi": "10.1109/TUFFC.2025.3592578",
+  "status": "VERIFIED_CROSSREF",
+  "title": [
+   "Deep-Learning-Driven High Spatial Resolution Attenuation Imaging for Ultrasound Tomography (AI-UT)"
+  ],
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0009-0000-7642-9506",
+    "authenticated-orcid": false,
+    "given": "Mingrui",
+    "family": "Liu",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Department of Electrical and Computer Engineering, Beckman Institute, Grainger College of Engineering, University of Illinois at Urbana–Champaign, Urbana, IL, USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-5322-0267",
+    "authenticated-orcid": false,
+    "given": "Zhengchang",
+    "family": "Kou",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Beckman Institute, University of Illinois at Urbana–Champaign, Urbana, IL, USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "James W.",
+    "family": "Wiskin",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "QT Imaging Inc., Novato, CA, USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Gregory J.",
+    "family": "Czarnota",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Sunnybrook Health Sciences Centre, Toronto, ON, Canada"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-3099-7425",
+    "authenticated-orcid": false,
+    "given": "Michael L.",
+    "family": "Oelze",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Department of Electrical and Computer Engineering, Beckman Institute, Grainger College of Engineering, and the Carle Illinois College of Medicine, University of Illinois at Urbana–Champaign, Urbana, IL, USA"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "journal": [
+   "IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control"
+  ],
+  "volume": "72",
+  "issue": "9",
+  "page": "1173-1186",
+  "article-number": null,
+  "published": {
+   "date-parts": [
+    [
+     2025,
+     9
+    ]
+   ]
+  },
+  "published-print": {
+   "date-parts": [
+    [
+     2025,
+     9
+    ]
+   ]
+  },
+  "published-online": null
+ },
+ {
+  "doi": "10.1109/TUFFC.2021.3112544",
+  "status": "VERIFIED_CROSSREF",
+  "title": [
+   "3-D Stochastic Numerical Breast Phantoms for Enabling Virtual Imaging Trials of Ultrasound Computed Tomography"
+  ],
+  "author": [
+   {
+    "given": "Fu",
+    "family": "Li",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Umberto",
+    "family": "Villa",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-4519-8693",
+    "authenticated-orcid": false,
+    "given": "Seonyeong",
+    "family": "Park",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-3192-4172",
+    "authenticated-orcid": false,
+    "given": "Mark A.",
+    "family": "Anastasio",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "journal": [
+   "IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control"
+  ],
+  "volume": "69",
+  "issue": "1",
+  "page": "135-146",
+  "article-number": null,
+  "published": {
+   "date-parts": [
+    [
+     2022,
+     1
+    ]
+   ]
+  },
+  "published-print": {
+   "date-parts": [
+    [
+     2022,
+     1
+    ]
+   ]
+  },
+  "published-online": null
+ },
+ {
+  "doi": "10.3390/tomography8020047",
+  "status": "VERIFIED_CROSSREF",
+  "title": [
+   "Finite Element Modeling of Quantitative Ultrasound Analysis of the Surgical Margin of Breast Tumor"
+  ],
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0001-8587-4898",
+    "authenticated-orcid": false,
+    "given": "Koushik",
+    "family": "Paul",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "School for Engineering of Matter, Transport and Energy, Ira A. Fulton Schools of Engineering, Arizona State University, Tempe, AZ 85281, USA"
+     }
+    ],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-1873-098X",
+    "authenticated-orcid": false,
+    "given": "Samuel",
+    "family": "Razmi",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "EnMed Department, Texas A&M College of Medicine, Houston, TX 77807, USA"
+     }
+    ],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Barbara A.",
+    "family": "Pockaj",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Mayo Clinic in Arizona, Surgery, Phoenix, AZ 85054, USA"
+     }
+    ],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-5715-9851",
+    "authenticated-orcid": false,
+    "given": "Leila",
+    "family": "Ladani",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "School for Engineering of Matter, Transport and Energy, Ira A. Fulton Schools of Engineering, Arizona State University, Tempe, AZ 85281, USA"
+     }
+    ],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Jeremy",
+    "family": "Stromer",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Survivability Engineering Branch, US Army Engineer Research and Development Center, Vicksburg, MS 39180, USA"
+     }
+    ],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   }
+  ],
+  "journal": [
+   "Tomography"
+  ],
+  "volume": "8",
+  "issue": "2",
+  "page": "570-584",
+  "article-number": null,
+  "published": {
+   "date-parts": [
+    [
+     2022,
+     3,
+     1
+    ]
+   ]
+  },
+  "published-print": null,
+  "published-online": {
+   "date-parts": [
+    [
+     2022,
+     3,
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "doi": "10.1121/1.1906780",
+  "status": "VERIFIED_CROSSREF",
+  "title": [
+   "Sound Scattering by Solid Cylinders and Spheres"
+  ],
+  "author": [
+   {
+    "suffix": "Jr.",
+    "given": "James J.",
+    "family": "Faran",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Acoustics Research Laboratory, Harvard University, Cambridge, Massachusetts"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "journal": [
+   "The Journal of the Acoustical Society of America"
+  ],
+  "volume": "23",
+  "issue": "4",
+  "page": "405-418",
+  "article-number": null,
+  "published": {
+   "date-parts": [
+    [
+     1951,
+     7,
+     1
+    ]
+   ]
+  },
+  "published-print": {
+   "date-parts": [
+    [
+     1951,
+     7,
+     1
+    ]
+   ]
+  },
+  "published-online": null
+ },
+ {
+  "doi": "10.1109/TMI.2022.3166443",
+  "status": "VERIFIED_CROSSREF",
+  "title": [
+   "Super-Resolved Microbubble Localization in Single-Channel Ultrasound RF Signals Using Deep Learning"
+  ],
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-5204-6313",
+    "authenticated-orcid": false,
+    "given": "Nathan",
+    "family": "Blanken",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Physics of Fluids Group, MESA&#x002B; Institute for Nanotechnology and Technical Medical (TechMed) Centre, University of Twente, Enschede, AE, The Netherlands"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-5505-475X",
+    "authenticated-orcid": false,
+    "given": "Jelmer M.",
+    "family": "Wolterink",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Department of Applied Mathematics, Technical Medical (TechMed) Centre, University of Twente, Enschede, AE, The Netherlands"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Herve",
+    "family": "Delingette",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Universit&#x00E9; C&#x00F4;te d&#x2019;Azur, Inria, Epione Team, Sophia Antipolis, France"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-0145-5069",
+    "authenticated-orcid": false,
+    "given": "Christoph",
+    "family": "Brune",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Department of Applied Mathematics, Technical Medical (TechMed) Centre, University of Twente, Enschede, AE, The Netherlands"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-2296-1860",
+    "authenticated-orcid": false,
+    "given": "Michel",
+    "family": "Versluis",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Universit&#x00E9; C&#x00F4;te d&#x2019;Azur, Inria, Epione Team, Sophia Antipolis, France"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-8226-7301",
+    "authenticated-orcid": false,
+    "given": "Guillaume",
+    "family": "Lajoinie",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Physics of Fluids Group, MESA&#x002B; Institute for Nanotechnology and Technical Medical (TechMed) Centre, University of Twente, Enschede, AE, The Netherlands"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "journal": [
+   "IEEE Transactions on Medical Imaging"
+  ],
+  "volume": "41",
+  "issue": "9",
+  "page": "2532-2542",
+  "article-number": null,
+  "published": {
+   "date-parts": [
+    [
+     2022,
+     9
+    ]
+   ]
+  },
+  "published-print": {
+   "date-parts": [
+    [
+     2022,
+     9
+    ]
+   ]
+  },
+  "published-online": null
+ },
+ {
+  "doi": "10.1259/bjr.20160594",
+  "status": "VERIFIED_CROSSREF",
+  "title": [
+   "Microcalcification on mammography: approaches to interpretation and biopsy"
+  ],
+  "author": [
+   {
+    "given": "Louise",
+    "family": "Wilkinson",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Val",
+    "family": "Thomas",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Nisha",
+    "family": "Sharma",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "journal": [
+   "The British Journal of Radiology"
+  ],
+  "volume": "90",
+  "issue": "1069",
+  "page": "20160594",
+  "published-print": {
+   "date-parts": [
+    [
+     2017,
+     1
+    ]
+   ]
+  },
+  "published": {
+   "date-parts": [
+    [
+     2017,
+     1
+    ]
+   ]
+  },
+  "issued": {
+   "date-parts": [
+    [
+     2017,
+     1
+    ]
+   ]
+  },
+  "type": "journal-article",
+  "why": "why the spatial arrangement of a cluster, not only its presence, drives clinical interpretation and biopsy"
+ },
+ {
+  "doi": "10.1016/j.ultrasmedbio.2018.02.009",
+  "status": "VERIFIED_CROSSREF",
+  "title": [
+   "Ultrasound Detection of Microcalcifications in Surgical Breast Specimens"
+  ],
+  "author": [
+   {
+    "given": "Priscilla",
+    "family": "Machado",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "John R.",
+    "family": "Eisenbrey",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Maria",
+    "family": "Stanczak",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Barbara C.",
+    "family": "Cavanaugh",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Lisa M.",
+    "family": "Zorn",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Flemming",
+    "family": "Forsberg",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "journal": [
+   "Ultrasound in Medicine &amp; Biology"
+  ],
+  "volume": "44",
+  "issue": "6",
+  "page": "1286-1290",
+  "published-print": {
+   "date-parts": [
+    [
+     2018,
+     6
+    ]
+   ]
+  },
+  "published": {
+   "date-parts": [
+    [
+     2018,
+     6
+    ]
+   ]
+  },
+  "issued": {
+   "date-parts": [
+    [
+     2018,
+     6
+    ]
+   ]
+  },
+  "type": "journal-article",
+  "why": "ultrasound detection of microcalcifications in surgical breast specimens"
+ },
+ {
+  "doi": "10.1118/1.4821098",
+  "status": "VERIFIED_CROSSREF",
+  "title": [
+   "Automatic detection of microcalcifications in breast ultrasound"
+  ],
+  "author": [
+   {
+    "given": "Ruey‐Feng",
+    "family": "Chang",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Yu‐Ling",
+    "family": "Hou",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Chiun‐Sheng",
+    "family": "Huang",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Jeon‐Hor",
+    "family": "Chen",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Jung Min",
+    "family": "Chang",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Woo Kyung",
+    "family": "Moon",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   }
+  ],
+  "journal": [
+   "Medical Physics"
+  ],
+  "volume": "40",
+  "issue": "10",
+  "article-number": "102901",
+  "published-print": {
+   "date-parts": [
+    [
+     2013,
+     10
+    ]
+   ]
+  },
+  "published-online": {
+   "date-parts": [
+    [
+     2013,
+     9,
+     17
+    ]
+   ]
+  },
+  "published": {
+   "date-parts": [
+    [
+     2013,
+     9,
+     17
+    ]
+   ]
+  },
+  "issued": {
+   "date-parts": [
+    [
+     2013,
+     9,
+     17
+    ]
+   ]
+  },
+  "type": "journal-article",
+  "why": "automatic detection of microcalcifications in clinical breast ultrasound"
+ },
+ {
+  "doi": "10.1016/j.ultrasmedbio.2009.05.011",
+  "status": "VERIFIED_CROSSREF",
+  "title": [
+   "In vivo Breast Sound-Speed Imaging with Ultrasound Tomography"
+  ],
+  "author": [
+   {
+    "given": "Cuiping",
+    "family": "Li",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Nebojsa",
+    "family": "Duric",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Peter",
+    "family": "Littrup",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Lianjie",
+    "family": "Huang",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "journal": [
+   "Ultrasound in Medicine &amp; Biology"
+  ],
+  "volume": "35",
+  "issue": "10",
+  "page": "1615-1628",
+  "published-print": {
+   "date-parts": [
+    [
+     2009,
+     10
+    ]
+   ]
+  },
+  "published": {
+   "date-parts": [
+    [
+     2009,
+     10
+    ]
+   ]
+  },
+  "issued": {
+   "date-parts": [
+    [
+     2009,
+     10
+    ]
+   ]
+  },
+  "type": "journal-article",
+  "why": "in vivo breast sound-speed imaging with ultrasound tomography"
+ },
+ {
+  "doi": "10.1118/1.596358",
+  "status": "VERIFIED_CROSSREF",
+  "title": [
+   "Maximum likelihood analysis of free‐response receiver operating characteristic (FROC) data"
+  ],
+  "author": [
+   {
+    "given": "Dev P.",
+    "family": "Chakraborty",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "journal": [
+   "Medical Physics"
+  ],
+  "volume": "16",
+  "issue": "4",
+  "page": "561-568",
+  "published-print": {
+   "date-parts": [
+    [
+     1989,
+     7
+    ]
+   ]
+  },
+  "published-online": {
+   "date-parts": [
+    [
+     1998,
+     6,
+     4
+    ]
+   ]
+  },
+  "published": {
+   "date-parts": [
+    [
+     1989,
+     7
+    ]
+   ]
+  },
+  "issued": {
+   "date-parts": [
+    [
+     1989,
+     7
+    ]
+   ]
+  },
+  "type": "journal-article",
+  "why": "free-response analysis, the established framework for scoring detection together with location"
+ },
+ {
+  "doi": "10.1186/s41747-021-00238-w",
+  "status": "VERIFIED_CROSSREF",
+  "title": [
+   "Digital subtraction of temporally sequential mammograms for improved detection and classification of microcalcifications"
+  ],
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-0810-4926",
+    "authenticated-orcid": false,
+    "given": "Kosmia",
+    "family": "Loizidou",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Galateia",
+    "family": "Skouroumouni",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Costas",
+    "family": "Pitris",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Christos",
+    "family": "Nikolaou",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "journal": [
+   "European Radiology Experimental"
+  ],
+  "volume": "5",
+  "issue": "1",
+  "page": null,
+  "article-number": "40",
+  "published": {
+   "date-parts": [
+    [
+     2021,
+     9,
+     14
+    ]
+   ]
+  },
+  "published-print": {
+   "date-parts": [
+    [
+     2021,
+     12
+    ]
+   ]
+  },
+  "published-online": {
+   "date-parts": [
+    [
+     2021,
+     9,
+     14
+    ]
+   ]
+  }
+ }
+]

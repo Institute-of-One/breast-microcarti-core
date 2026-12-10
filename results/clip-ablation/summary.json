@@ -1,0 +1,76 @@
+{
+  "written_utc": "2026-12-10T04:26:12.593008+00:00",
+  "hypothesis": "the 0/300 at 1 MHz full view 40 dB is caused by the shared [-5, 5] preprocessing clip, not by absence of localization information in the measurement",
+  "only_difference_between_arms": "the clip",
+  "seed": 20261115,
+  "retries": 0,
+  "conditions": [
+    "1 MHz full 20 dB",
+    "1 MHz limited 20 dB",
+    "1 MHz full 40 dB",
+    "1 MHz limited 40 dB",
+    "3 MHz full 20 dB",
+    "3 MHz limited 20 dB",
+    "3 MHz full 40 dB",
+    "3 MHz limited 40 dB"
+  ],
+  "clipped_arm_reproduces_published_counts": true,
+  "arms": {
+    "clipped": {
+      "clip": true,
+      "best_validation_loss": 0.5203991803858016,
+      "matched_by_condition": [
+        79,
+        142,
+        0,
+        12,
+        0,
+        0,
+        268,
+        41
+      ],
+      "candidates_by_condition": [
+        214,
+        184,
+        1451,
+        736,
+        0,
+        1,
+        269,
+        42
+      ],
+      "true_particles": 300
+    },
+    "no_clip": {
+      "clip": false,
+      "best_validation_loss": 0.48833728697564865,
+      "matched_by_condition": [
+        184,
+        164,
+        191,
+        180,
+        0,
+        0,
+        265,
+        26
+      ],
+      "candidates_by_condition": [
+        202,
+        188,
+        666,
+        789,
+        0,
+        0,
+        270,
+        27
+      ],
+      "true_particles": 300
+    }
+  },
+  "headline_condition": "1 MHz full 40 dB",
+  "headline_matched_of_300": {
+    "clipped": 0,
+    "no_clip": 191
+  },
+  "verdict": "CONFIRMED: removing the clip recovers localization"
+}

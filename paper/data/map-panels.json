@@ -1,0 +1,95 @@
+{
+  "written_utc": "2026-12-06T08:29:31.830330+00:00",
+  "why": "Reviewer #1 and Reviewer #2 of RPTE-D-26-00671 both asked for the simulated images and the learned candidate maps to be shown; neither appeared in the 28-page submission.",
+  "checkpoint": "xray_sr.pt",
+  "checkpoint_epoch": 30,
+  "retrained": false,
+  "frozen_inputs_written_to": false,
+  "device": "cuda",
+  "threshold": 0.5,
+  "matching_radius_um": 150.0,
+  "map_pixel_pitch_um": 32.0,
+  "panel_selection_rule": "lowest-id held-out phantom of each cluster pattern, applied before any map was viewed",
+  "checked_against": "results/full-study/sr-localization-counts.npy, the array the manuscript's tables were built from, for every held-out image and both conditions",
+  "panels": [
+    {
+      "key": "c0_line",
+      "condition_index": 0,
+      "condition": "1 MHz, full view, 20 dB reference SNR",
+      "pattern": "line",
+      "phantom_id": 163,
+      "split": "test",
+      "class": 1,
+      "matched": 1,
+      "truth": 5,
+      "false_candidates": 0
+    },
+    {
+      "key": "c2_line",
+      "condition_index": 2,
+      "condition": "1 MHz, full view, 40 dB reference SNR",
+      "pattern": "line",
+      "phantom_id": 163,
+      "split": "test",
+      "class": 1,
+      "matched": 0,
+      "truth": 5,
+      "false_candidates": 10
+    },
+    {
+      "key": "c0_ring",
+      "condition_index": 0,
+      "condition": "1 MHz, full view, 20 dB reference SNR",
+      "pattern": "ring",
+      "phantom_id": 328,
+      "split": "test",
+      "class": 2,
+      "matched": 1,
+      "truth": 5,
+      "false_candidates": 4
+    },
+    {
+      "key": "c2_ring",
+      "condition_index": 2,
+      "condition": "1 MHz, full view, 40 dB reference SNR",
+      "pattern": "ring",
+      "phantom_id": 328,
+      "split": "test",
+      "class": 2,
+      "matched": 0,
+      "truth": 5,
+      "false_candidates": 39
+    }
+  ],
+  "unmatched_candidate_distances": {
+    "0": {
+      "condition": "1 MHz, full view, 20 dB reference SNR",
+      "positive_phantoms": 60,
+      "unmatched_candidates_total": 135,
+      "unmatched_candidates_with_a_truth_to_measure_to": 135,
+      "median_distance_um": 198.5,
+      "fraction_beyond_1mm": 0.0222,
+      "fraction_within_match_radius": 0.0148,
+      "candidates_on_positive_phantoms": 214,
+      "true_particles": 300,
+      "candidates_per_true_particle": 0.713,
+      "false_candidates_per_positive_image": 2.25,
+      "false_candidates_per_negative_image": 0.0
+    },
+    "2": {
+      "condition": "1 MHz, full view, 40 dB reference SNR",
+      "positive_phantoms": 60,
+      "unmatched_candidates_total": 1451,
+      "unmatched_candidates_with_a_truth_to_measure_to": 1451,
+      "median_distance_um": 3199.5,
+      "fraction_beyond_1mm": 0.756,
+      "fraction_within_match_radius": 0.0,
+      "candidates_on_positive_phantoms": 1451,
+      "true_particles": 300,
+      "candidates_per_true_particle": 4.837,
+      "false_candidates_per_positive_image": 24.18,
+      "false_candidates_per_negative_image": 0.0
+    }
+  },
+  "cpu_seconds": 0.9
+}

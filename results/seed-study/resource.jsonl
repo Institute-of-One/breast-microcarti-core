@@ -1,0 +1,13 @@
+{"at_utc": "2026-12-06T04:22:01.164628+00:00", "phase": "gpu_training", "device_seconds": 184.44777379999869, "seed": 20261115}
+{"at_utc": "2026-12-06T04:22:08.239492+00:00", "phase": "gpu_test_inference_and_localization", "device_seconds": 7.057714499998838, "seed": 20261115}
+{"at_utc": "2026-12-06T04:25:28.616384+00:00", "phase": "gpu_training", "device_seconds": 184.40920989983715, "seed": 1}
+{"at_utc": "2026-12-06T04:25:35.429102+00:00", "phase": "gpu_test_inference_and_localization", "device_seconds": 6.7980074000079185, "seed": 1}
+{"at_utc": "2026-12-06T04:28:39.817695+00:00", "phase": "gpu_training", "device_seconds": 184.3742096000351, "seed": 2}
+{"at_utc": "2026-12-06T04:28:45.756325+00:00", "phase": "gpu_test_inference_and_localization", "device_seconds": 5.924652100075036, "seed": 2}
+{"at_utc": "2026-12-06T04:31:50.078900+00:00", "phase": "gpu_training", "device_seconds": 184.1669916000683, "seed": 3}
+{"at_utc": "2026-12-06T04:31:55.911985+00:00", "phase": "gpu_test_inference_and_localization", "device_seconds": 5.818226599832997, "seed": 3}
+{"at_utc": "2026-12-06T04:34:59.497890+00:00", "phase": "gpu_training", "device_seconds": 183.57178330002353, "seed": 4}
+{"at_utc": "2026-12-06T04:35:06.439753+00:00", "phase": "gpu_test_inference_and_localization", "device_seconds": 6.926417300011963, "seed": 4}
+{"at_utc": "2026-12-06T04:38:08.568740+00:00", "phase": "gpu_training", "device_seconds": 182.11477370001376, "seed": 5}
+{"at_utc": "2026-12-06T04:38:13.960901+00:00", "phase": "gpu_test_inference_and_localization", "device_seconds": 5.378824600018561, "seed": 5}
+{"at_utc": "2026-12-10T04:26:11.706008+00:00", "phase": "gpu_training", "device_seconds": 63.5717095, "seed": 20261115}
