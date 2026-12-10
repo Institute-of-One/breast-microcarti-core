@@ -1,4 +1,4 @@
-# Public release status (18 November 2026)
+# Public release status (10 December 2026)
 
 GitHub: https://github.com/Institute-of-One/breast-microcarti-core
 

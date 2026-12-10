@@ -8,11 +8,11 @@ authors:
     affiliation: "Institute of One, LISIT Co., Ltd., Tokyo 150-0044, Japan"
     orcid: "https://orcid.org/0000-0001-9211-1071"
 version: 0.2.0
-date-released: 2026-11-18
+date-released: 2026-12-10
 license: MIT
 repository-code: "https://github.com/Institute-of-One/breast-microcarti-core"
 doi: "10.5281/zenodo.24329145"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25034088"
-    description: "Version DOI for v0.1.0"
+    description: "Version DOI for v0.2.0"
