@@ -14,6 +14,8 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 from docx import Document
@@ -117,6 +119,20 @@ def plain(path, title, blocks):
     d.save(path)
 
 
+def _blockers(from_checks, archive_findings):
+    """Both sources, each finding once.
+
+    assemble_manuscript already turns release_check's findings into blockers.
+    Adding them again here reported every one twice, which makes a list of
+    blockers hard to read and hard to count.
+    """
+    out = list(from_checks)
+    for finding in archive_findings:
+        if not any(finding in existing for existing in out):
+            out.append("published archive: " + finding)
+    return out
+
+
 def main() -> int:
     v = revision_values()
     release, missing = release_check()
@@ -158,8 +174,40 @@ def main() -> int:
         for ext in (".pdf", ".png"):
             shutil.copy2(P / "figures" / (stem + ext), art / (name + ext))
 
+    # The .docx files are built by build_documents.py from manuscript.md, and
+    # this script used only to copy them. That is how a title change reached
+    # manuscript.md and the package still shipped the previous title: nothing
+    # here read what it was copying. The documents are now rebuilt first, and
+    # the copy is checked against the source afterwards, so a stale or
+    # hand-edited .docx cannot leave in the package.
+    subprocess.run([sys.executable, str(P / "build_documents.py")],
+                   check=True, cwd=str(P))
+
+    source_title = (P / "manuscript.md").read_text(
+        encoding="utf-8").splitlines()[0][2:].strip()
     for name in ("manuscript.docx", "supplement.docx"):
         shutil.copy2(P / name, OUT / name)
+    shipped = Document(OUT / "manuscript.docx")
+    shipped_title = (shipped.core_properties.title or "").strip()
+    if shipped_title != source_title:
+        raise SystemExit(
+            "the packaged manuscript.docx is not built from the current "
+            "manuscript.md\n  source : %s\n  shipped: %s"
+            % (source_title, shipped_title))
+    first = next((q.text.strip() for q in shipped.paragraphs if q.text.strip()),
+                 "")
+    if first != source_title:
+        raise SystemExit(
+            "the packaged manuscript.docx opens with a different title\n"
+            "  source : %s\n  shipped: %s" % (source_title, first))
+
+    # The manuscript names Online Resource 2 and says what is in it, so it is
+    # part of the submission, not a local by-product. It was named in the paper
+    # and absent from the package, and its builder refuses now if it does not
+    # contain what the data statement promises.
+    subprocess.run([sys.executable, str(P / "build_saved_result_package.py")],
+                   check=True, cwd=str(P.parent))
+    shutil.copy2(P / "Online_Resource_2.zip", OUT / "Online_Resource_2.zip")
 
     checks = json.loads((P / "data/manuscript-checks.json").read_text(
         encoding="utf-8"))
@@ -179,12 +227,18 @@ def main() -> int:
         "abstract_words": checks["abstract_words"],
         "body_words": checks["main_body_words"],
         "build_checks": checks["checks"],
-        "submission_blockers": checks["submission_blockers"] + (
-            [] if not missing else []),
+        # release_check's findings used to be added with `[] if not missing
+        # else []`, which adds nothing in either branch. The gate ran, found
+        # that the archive the paper cites described a different version with a
+        # different title, and the manifest still printed ready_to_submit:
+        # true. A discarded result is worse than no check, because it reads as
+        # one. The findings are blockers.
+        "submission_blockers": _blockers(checks["submission_blockers"], missing),
         "data_statement_cites": release["cited_version_doi"],
-        "ready_to_submit": not checks["submission_blockers"]
-        and all(checks["checks"].values()),
+        "archive_findings": missing,
     }
+    manifest["ready_to_submit"] = (not manifest["submission_blockers"]
+                                   and all(checks["checks"].values()))
     (OUT / "MANIFEST.json").write_text(json.dumps(manifest, indent=2),
                                        encoding="utf-8")
 

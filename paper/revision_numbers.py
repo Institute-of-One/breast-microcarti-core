@@ -35,16 +35,138 @@ def _sources():
 
 
 def release_check():
-    """Does the archive the data statement cites contain the code it describes?
+    """Does the PUBLISHED archive contain, and correctly describe, this paper?
 
-    A promise of reproducibility is only worth the files in the archive. This
-    returns the release record together with the scripts it is missing, so the
-    assembler can record a failing check instead of shipping a false promise.
+    A promise of reproducibility is only worth the files a reader can download.
+    Checking that a file sits in the publishing checkout's working tree is not
+    that check: staging a release puts every file there while nothing has been
+    published, and the gate would turn green on work that only exists locally.
+    So this asks git what is in the committed tree, and whether that commit has
+    reached the public remote.
+
+    Presence is still not enough. v0.2.0 contained every script this manuscript
+    describes and passed a presence check on all of it, while its .zenodo.json
+    and CITATION.cff said version 0.1.0 with the previous title, its CITATION
+    file pointed readers at the previous version's DOI, its README said no DOI
+    had been issued and no submission made, and its manuscript source carried
+    the title the paper had before the rename. A reader holding the archive has
+    only those files to go on. So the archive is also read for what it says.
     """
+    import re
+    import subprocess
+
     meta = _read(P / "release.json")
     export = P.parent / meta["cited_release_export"]
-    missing = [name for name in meta["must_contain"]
-               if not (export / name).exists()]
+    if not (export / ".git").exists():
+        return meta, ["the publishing checkout is not a git repository"]
+
+    def git(*args):
+        # encoding is explicit: the default is the console codepage, which is
+        # cp932 here, and decoding a UTF-8 file with it raised inside
+        # subprocess' reader thread and handed back an empty string. An empty
+        # string reads as "the file is not in the archive", so a read failure
+        # became a false finding in one place and a false pass in another.
+        done = subprocess.run(["git", "-C", str(export), *args],
+                              capture_output=True, text=True,
+                              encoding="utf-8", errors="strict")
+        return done.stdout if done.returncode == 0 else None
+
+    # The DOI archives the tag, not the branch tip. Checking HEAD would pass
+    # while a required file was added after the tag was cut, so the tag is what
+    # is read, and the tag must exist on the remote for the archive to exist.
+    tag = meta["cited_tag"]
+    tracked = git("ls-tree", "-r", "--name-only", tag)
+    if tracked is None:
+        return meta, ["the publishing checkout has no tag %s" % tag]
+    archived = set(tracked.strip().splitlines())
+    missing = [name for name in meta["must_contain"] if name not in archived]
+
+    if not git("ls-remote", "--tags", "origin", tag):
+        missing.append("tag %s is not on the public remote, so nothing was "
+                       "archived from it" % tag)
+
+    # A version DOI is minted when Zenodo archives a release, so it cannot be
+    # written inside that release. It can still be paired with the wrong tag,
+    # which is how the manuscript would come to cite the previous archive.
+    issued_for = meta.get("cited_version_doi_issued_for")
+    if issued_for != tag:
+        missing.append("cited_version_doi was issued for %s, but the manuscript "
+                       "cites %s; record the DOI Zenodo issued for %s"
+                       % (issued_for, tag, tag))
+
+    def archived_text(name):
+        return git("show", "%s:%s" % (tag, name))
+
+    version = tag.lstrip("v")
+    want_title = meta["archive_title"]
+
+    zen = archived_text(".zenodo.json")
+    if zen is None:
+        missing.append(".zenodo.json is not in the archive, so Zenodo had "
+                       "nothing to take the record's metadata from")
+    else:
+        z = json.loads(zen)
+        # Zenodo copies these onto the record at archive time and they cannot
+        # be corrected in the archive afterwards.
+        for field, want in (("version", version),
+                            ("publication_date", meta["release_date"]),
+                            ("title", want_title)):
+            if z.get(field) != want:
+                missing.append(".zenodo.json at %s has %s %r, not %r"
+                               % (tag, field, z.get(field), want))
+
+    cff = archived_text("CITATION.cff")
+    if cff is None:
+        missing.append("CITATION.cff is not in the archive")
+    else:
+        def cff_field(key):
+            found = re.search(r'^%s:\s*"?(.*?)"?\s*$' % key, cff, re.M)
+            return found.group(1) if found else None
+        for key, want in (("version", version),
+                          ("date-released", meta["release_date"]),
+                          ("title", want_title),
+                          ("doi", meta["concept_doi"])):
+            if cff_field(key) != want:
+                missing.append("CITATION.cff at %s has %s %r, not %r"
+                               % (tag, key, cff_field(key), want))
+        # The identifiers block is where a previous version's DOI survives and
+        # tells a reader of this archive to cite the wrong thing.
+        stale = [d for d in re.findall(r'value:\s*"([^"]+)"', cff)
+                 if d != meta["concept_doi"]]
+        if stale:
+            missing.append("CITATION.cff at %s lists version DOI %s, which was "
+                           "not issued for %s; the archive cannot name its own "
+                           "version DOI, so list only the concept DOI"
+                           % (tag, ", ".join(stale), tag))
+
+    # The archive ships the manuscript's build source. If that source predates
+    # the current title, rebuilding from the archive produces a different paper.
+    source = archived_text("paper/manuscript.template.md")
+    here = (P / "manuscript.template.md").read_text(encoding="utf-8")
+    here_title = here.splitlines()[0].lstrip("# ").strip()
+    if source is None:
+        missing.append("paper/manuscript.template.md is not in the archive")
+    else:
+        there_title = source.splitlines()[0].lstrip("# ").strip()
+        if there_title != here_title:
+            missing.append("the archived manuscript source at %s is titled %r, "
+                           "but the paper is titled %r" % (tag, there_title,
+                                                           here_title))
+
+    readme = archived_text("README.md")
+    if readme is None:
+        # Not "the README makes no false claim": the README could not be read,
+        # which must never be reported as a clean result.
+        missing.append("README.md could not be read out of %s" % tag)
+    else:
+        for claim in meta["forbidden_in_archive"]:
+            if claim in readme:
+                missing.append("the archived README at %s still claims %r"
+                               % (tag, claim))
+        if meta["concept_doi"] not in readme:
+            missing.append("the archived README at %s does not give the "
+                           "concept DOI %s, the only DOI it can state"
+                           % (tag, meta["concept_doi"]))
     return meta, missing
 
 

@@ -38,7 +38,7 @@ def main():
     provenance['display_processing']={'roi_xyxy':[x0,y0,x1,y1],'full_window':[0,4095],
         'roi_window':[float(lo),float(hi)],'roi_window_rule':'raw ROI 1st to 99.7th percentiles',
         'pixel_spacing_mm':spacing,'annotation_processing':'crop only; original source blue/red marks retained',
-        'annotation_alignment':'same dimensions; source version3 correspondence, not new registration validation',
+        'annotation_alignment':'same dimensions; source version 3 correspondence, not new registration validation',
         'no_generative_editing':True,'new_patient_or_model_inference':False,'visual_check_required':True}
     (paper/'sources/clinical-illustration-provenance.json').write_text(json.dumps(provenance,indent=2),encoding='utf-8')
     print(json.dumps(provenance['display_processing'],indent=2))

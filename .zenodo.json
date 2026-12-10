@@ -1,9 +1,9 @@
 {
   "title": "Ultrasound microcalcification cluster imaging: dynamic-range truncation, not the acoustics, dissociates detection from localization",
   "upload_type": "software",
-  "version": "0.2.0",
-  "publication_date": "2026-11-18",
-  "description": "<p>Exploratory physics-simulated ultrasound microcalcification cluster study. Saved-result reproducibility software and numerical outputs compare direct ultrasound, conventional enhancement and an ultrasound-plus-learned-occupancy-map pathway. Detection and localization can dissociate. No actual X-ray training teacher, clinical ultrasound validation or fundamental-limit proof is claimed. Recorded experimental compute is approximately 17.18 + U device-hours, with unrecorded interrupted computation U unknown. Code MIT; original documentation/results/figures CC BY 4.0. Figure 1 is adapted from Loizidou et al., dataset version 3, DOI 10.5281/zenodo.14859694, CC BY 4.0; original clinical DICOM excluded. See repository provenance and licensing.</p>",
+  "version": "0.2.1",
+  "publication_date": "2026-12-10",
+  "description": "<p>Exploratory physics-simulated ultrasound microcalcification cluster study. Saved-result reproducibility software and numerical outputs compare direct ultrasound, conventional enhancement and an ultrasound-plus-learned-occupancy-map pathway. Detection and localization dissociate, and the analyses added after review identify the cause: a prespecified truncation of the normalized score amplitude to [-5, 5], applied before learning, removes localizable information that the simulated measurement carried, while detection metrics for that condition stay perfect. Five local maxima of the same unclipped input match 239 of 300 particles where the learned map matched none, and retraining once without the truncation recovers 191 of 300. No actual X-ray training teacher, clinical ultrasound validation or fundamental-limit proof is claimed. Recorded experimental compute for the original study is approximately 17.18 + U device-hours, with unrecorded interrupted computation U unknown; the post-review analyses are ledgered separately at 0.33 device-hours plus one additional training run. Code MIT; original documentation/results/figures CC BY 4.0. Figure 1 is adapted from Loizidou et al., dataset version 3, DOI 10.5281/zenodo.14859694, CC BY 4.0; original clinical DICOM excluded. See repository provenance and licensing.</p>",
   "creators": [
     {
       "name": "Yamamoto, Shuji",
@@ -17,7 +17,7 @@
     "ultrasound",
     "microcalcification",
     "localization",
-    "super-resolution",
+    "dynamic range",
     "reproducibility"
   ]
 }

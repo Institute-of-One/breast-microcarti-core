@@ -96,11 +96,13 @@ def main():
     # being produced, and they do stop it being submitted. Keeping them in the
     # same dictionary would mean either blocking every draft or quietly letting
     # a failing check pass.
-    qc['submission_blockers']=([] if not missing_from_archive else
-        ['the published release, which is both the public repository tree and the '
-         'Zenodo archive, does not contain %s, so the data-availability statement '
-         'and the cover letter are not yet true of this revision'
-         %', '.join(missing_from_archive)])
+    # One blocker per finding. They used to be joined into a sentence that
+    # assumed every finding was a filename, so a finding phrased as a sentence
+    # read as nonsense exactly when it mattered most.
+    qc['submission_blockers']=[
+        'the published release, which is both the public repository tree and '
+        'the Zenodo archive, is not yet what the data-availability statement '
+        'and the cover letter describe: %s'%f for f in missing_from_archive]
     (P/'data/manuscript-checks.json').write_text(json.dumps(qc,indent=2),encoding='utf-8')
     supp=build_supplement_tables(e,a)
     (P/'data/supplement-tables.json').write_text(json.dumps(supp,indent=2),encoding='utf-8',newline='\r\n')

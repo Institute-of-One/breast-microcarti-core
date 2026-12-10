@@ -63,7 +63,7 @@
       0.07
     ],
     "annotation_processing": "crop only; original source blue/red marks retained",
-    "annotation_alignment": "same dimensions; source version3 correspondence, not new registration validation",
+    "annotation_alignment": "same dimensions; source version 3 correspondence, not new registration validation",
     "no_generative_editing": true,
     "new_patient_or_model_inference": false,
     "visual_check_required": true,

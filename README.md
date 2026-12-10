@@ -2,10 +2,10 @@
 
 GitHub: https://github.com/Institute-of-One/breast-microcarti-core
 
-Version DOI (v0.2.0, cited by the manuscript): https://doi.org/10.5281/zenodo.25034088
-Version DOI (v0.1.0): https://doi.org/10.5281/zenodo.24329146
+Concept DOI (always resolves to the newest version): https://doi.org/10.5281/zenodo.24329145
 
-Concept DOI: https://doi.org/10.5281/zenodo.24329145
+Issued version DOIs: v0.1.0 https://doi.org/10.5281/zenodo.24329146, v0.2.0 https://doi.org/10.5281/zenodo.25034088.
+Zenodo issues a version DOI at the moment it archives a release, so the DOI of the release being prepared cannot be written inside that release. It is recorded in paper/release.json, which is what the manuscript cites.
 
 Public software/results release authorized and completed. The manuscript was submitted to Radiological Physics and Technology on 18 November 2026 and rejected after review on 6 December 2026; it is being prepared for Ultrasonics (Elsevier). The following notes include historical pilot stages.
 
@@ -13,11 +13,11 @@ Public software/results release authorized and completed. The manuscript was sub
 
 Current status 10 December 2026: all 480 phantoms, 3840 images and three AI pathways completed. The manuscript reports detection, geometric classification and particle-localization dissociation, with exploratory saved-result analyses, and now identifies the cause: the shared [-5, 5] preprocessing clip, not the measurement. Peak detection on the unclipped input recovers 239 of 300 particles where the learned map matched none, and retraining once without the clip recovers 191 of 300 (peak_baseline.py, clip_ablation.py, seed_study.py). These are computational results and do not establish clinical replacement of mammography or a physical detectability bound. No additional GPU work is authorized.
 
-Author: Shuji Yamamoto, Institute of One, LISIT Co., Ltd., Tokyo150-0044, Japan. ORCID0000-0001-9211-1071. Contact yamamoto@lisit.jp.
+Author: Shuji Yamamoto, Institute of One, LISIT Co., Ltd., Tokyo 150-0044, Japan. ORCID 0000-0001-9211-1071. Contact yamamoto@lisit.jp.
 
-Software is MIT licensed. Original documentation, numerical outputs and figures use CC BY4.0; the adapted public clinical figure has separate original attribution in paper/FIGURE_PROVENANCE.md. Original clinical DICOM files are not redistributed. The study has no issued public repository/version DOI yet; no public release or journal submission has been performed.
+Software is MIT licensed. Original documentation, numerical outputs and figures use CC BY 4.0; the adapted public clinical figure has separate original attribution in paper/FIGURE_PROVENANCE.md. Original clinical DICOM files are not redistributed. The repository and the archives are public, and the DOIs listed above are issued.
 
-For saved-result reproducibility use paper/Online_Resource_2.zip and its REPRODUCING.txt. Scientific results remain unchanged. Experimental accounting is approximately17.18+U device-hours, where the interrupted duration U is unknown; exact24-device-hour compliance is not asserted. The research candidate remains unnumbered.
+For saved-result reproducibility use paper/Online_Resource_2.zip and its REPRODUCING.txt. Scientific results remain unchanged. Experimental accounting for the original study is approximately 17.18 + U device-hours, where the interrupted duration U is unknown; exact 24-device-hour compliance is not asserted. The analyses added after review are ledgered separately: 0.33 device-hours for the six-seed study plus one additional training run for the clip ablation. The research candidate remains unnumbered.
 
 ## Historical pilot progress
 
