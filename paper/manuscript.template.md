@@ -108,7 +108,7 @@ OpenAI Codex assisted code development, analysis scripting, literature retrieval
 
 ### 3.1 Completion and classification performance
 
-All 480 phantoms and 3840 images were generated and all three pathways completed training and evaluation. Twenty-four final local tests passed without skips. Recalculation with a separate metrics library reproduced AUC and pattern balanced accuracy to within 1.12 × 10⁻¹⁶. Fig. 3 summarizes classification performance and the paired endpoint audit; Table 2 provides all condition-specific AUCs. Complete sensitivity, false-positive rate, pattern accuracy, and confusion matrices are provided in Online Resource 1.
+All 480 phantoms and 3840 images were generated and all three pathways completed training and evaluation. Twenty-four final local tests passed without skips. Recalculation with a separate metrics library reproduced AUC and pattern balanced accuracy to within 1.12 × 10⁻¹⁶. Fig. 3 summarizes classification performance and the paired endpoint audit; Table 2 provides all condition-specific AUCs. Complete sensitivity, false-positive rate, pattern accuracy, and confusion matrices are provided in the supplementary material.
 
 At 3 MHz and 20 dB reference noise, detection was near chance for every pathway. Full-view AUCs were {{full20_direct_auc}}, {{full20_enhanced_auc}}, and {{full20_sr_auc}} for direct, enhanced, and learned-map pathways. The corresponding limited-view AUCs were {{limited20_direct_auc}}, {{limited20_enhanced_auc}}, and {{limited20_sr_auc}}. Paired confidence intervals for learned-map minus direct AUC included zero. Several other conditions produced AUCs of one, leaving little empirical scope for distinguishing their presence-detection performance.
 
@@ -190,9 +190,9 @@ The test that found this costs nothing to run. Before a candidate map is trusted
 
 ## Supplementary information
 
-Online Resource 1 Complete classification endpoints (Table S1) and all nine prespecified particle-localization operating points, including false-candidate counts stratified by phantom status (Table S2)
+Supplementary material Complete classification endpoints (Table S1) and all nine prespecified particle-localization operating points, including false-candidate counts stratified by phantom status (Table S2)
 
-Online Resource 2 Saved-result reproducibility package containing phantom definitions, partition identifiers, acquisition settings, classification predictions, localization counts, seed-study, peak-detection and clip-ablation outputs, analysis and figure-generation scripts, and license information. Raw clinical DICOM files and private review records are excluded
+Zenodo archive (see Data availability) Saved-result reproducibility package containing phantom definitions, partition identifiers, acquisition settings, classification predictions, localization counts, seed-study, peak-detection and clip-ablation outputs, analysis and figure-generation scripts, and license information. Raw clinical DICOM files and private review records are excluded
 
 ## Declarations
 
@@ -202,7 +202,7 @@ The computational study used synthetic phantoms and no recruited participants or
 
 ### Data and code availability
 
-Online Resource 2 provides phantom definitions, partition identifiers, numerical settings, saved classification predictions, localization counts, the seed-study, peak-detection and clip-ablation results, and scripts for reproducing the reported endpoint summaries, tables, and numerical figures. The study software is licensed under MIT; original documentation, numerical outputs, and figures are distributed under CC BY 4.0, with the separately sourced clinical illustration attributed to its original creators under CC BY 4.0. Original clinical DICOM files are excluded. The public source and saved results are available at https://github.com/Institute-of-One/breast-microcarti-core and archived as release {{release_tag}} (version DOI: {{release_doi}}). The archive supports saved-output reproduction and includes the numerical results used here; it excludes raw RF data, reconstructed image arrays, and model checkpoints. The clinical source DOI and acquisition instructions are provided in the provenance record.
+The Zenodo archive provides phantom definitions, partition identifiers, numerical settings, saved classification predictions, localization counts, the seed-study, peak-detection and clip-ablation results, and scripts for reproducing the reported endpoint summaries, tables, and numerical figures. The study software is licensed under MIT; original documentation, numerical outputs, and figures are distributed under CC BY 4.0, with the separately sourced clinical illustration attributed to its original creators under CC BY 4.0. Original clinical DICOM files are excluded. The public source and saved results are available at https://github.com/Institute-of-One/breast-microcarti-core and archived as release {{release_tag}} (version DOI: {{release_doi}}). The archive supports saved-output reproduction and includes the numerical results used here; it excludes raw RF data, reconstructed image arrays, and model checkpoints. The clinical source DOI and acquisition instructions are provided in the provenance record.
 
 ### Funding
 

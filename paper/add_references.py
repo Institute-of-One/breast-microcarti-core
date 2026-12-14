@@ -1,7 +1,7 @@
 """Append Crossref-verified references to sources/references.json.
 
-Answers Reviewer #1's first point on RPTE-D-26-00671: "the literature review is
-insufficient". Each DOI below was found through a Crossref title search and is
+Answers a reviewer of the first submission, who found the literature review
+insufficient. Each DOI below was found through a Crossref title search and is
 fetched here from Crossref itself, so the stored record is the registry's, not a
 transcription. A DOI that does not resolve, or whose record is missing a title or
 an author list, is refused rather than stored with status VERIFIED_CROSSREF.

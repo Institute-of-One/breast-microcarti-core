@@ -1,9 +1,8 @@
 """Were the localization cues already in the input, before the learned map?
 
-Reviewer #2 of RPTE-D-26-00671, second major comment, last sentence: "As a
-complementary check, simple peak detection on the input score images could help
-assess whether usable localization cues are already present before candidate-map
-generation." This script is that check.
+A reviewer of the first submission asked, as a complementary check, whether simple
+peak detection on the input score images would show that usable localization cues
+are already present before the candidate map is generated. This script is that check.
 
 TWO ARMS, BECAUSE ONE OF THEM WOULD OVERSTATE THE CASE. Both take local maxima of
 the matched-filter score image the pathway itself receives, with a five-pixel
@@ -182,8 +181,8 @@ def main() -> int:
         "figure_panels": panel_meta,
         "written_utc": datetime.now(timezone.utc).isoformat(),
         "question": ("are usable localization cues already present in the input "
-                     "score images, before the learned candidate map? Reviewer "
-                     "#2, major comment 2, RPTE-D-26-00671"),
+                     "score images, before the learned candidate map? Raised by a "
+                     "reviewer of the first submission"),
         "baseline": ("strongest local maxima of the normalised matched-filter "
                      "score image, %d-pixel neighbourhood, crossed two ways: "
                      "clipped vs unclipped is whether the [-5, 5] clip of "

@@ -1,8 +1,8 @@
 """Export the images and candidate maps the manuscript never showed.
 
-Reviewer #1 of RPTE-D-26-00671, 2026-12-06: "Not a single ultrasound image
-obtained from the numerical simulations is shown in the manuscript." Reviewer #2
-asks for the same thing in operational terms -- the input score images and the
+A reviewer of the first submission observed that the manuscript showed no ultrasound
+image obtained from the numerical simulations at all. A second reviewer asked for the
+same thing in operational terms -- the input score images and the
 learned candidate maps at the two reference SNRs, with the true particle centres
 and the candidate centroids overlaid, and the failure made visible rather than
 reported as a count.
@@ -238,7 +238,7 @@ def main() -> int:
     np.savez_compressed(OUT / "map-panels.npz", **arrays)
     meta = {
         "written_utc": datetime.now(timezone.utc).isoformat(),
-        "why": ("Reviewer #1 and Reviewer #2 of RPTE-D-26-00671 both asked for the "
+        "why": ("Both reviewers of the first submission asked for the "
                 "simulated images and the learned candidate maps to be shown; "
                 "neither appeared in the 28-page submission."),
         "checkpoint": METHOD + ".pt",

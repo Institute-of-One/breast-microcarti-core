@@ -1,6 +1,6 @@
 # シード試験の結果 — 査読者#2 major comment 1 への回答
 
-2026-12-06。RPTE-D-26-00671 の不採択を受けて実施。`seed_study.py`、生データは
+2026-12-06。the first submission の不採択を受けて実施。`seed_study.py`、生データは
 `summary.json` と各 `seed-*/`。
 
 ## 何を変え、何を固定したか

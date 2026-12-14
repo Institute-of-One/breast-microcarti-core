@@ -128,7 +128,12 @@ def main():
     (P/'data/manuscript-checks.json').write_text(json.dumps(qc,indent=2),encoding='utf-8')
     supp=build_supplement_tables(e,a)
     (P/'data/supplement-tables.json').write_text(json.dumps(supp,indent=2),encoding='utf-8',newline='\r\n')
-    (P/'supplement.md').write_text('# Online Resource 1 Supplementary information\n\nDetection and localization dissociation in physics simulated ultrasound imaging of microcalcification clusters\n\nRadiological Physics and Technology | Shuji Yamamoto\n\nInstitute of One, LISIT Co., Ltd., Tokyo 150-0044, Japan\n\nCorresponding author: yamamoto@lisit.jp\n\nComplete saved-output endpoints for the same 90 held-out phantoms in each acquisition condition. No additional model inference or training was performed for these tables.\n\n'+ '\n\n'.join(table_md(dict(v,title=f'Table S{i+1} '+v['title'])) for i,v in enumerate(supp)),encoding='utf-8')
+    # Generated, not typed. This header carried the pre-rename title and the
+    # name of the journal that rejected the paper for as long as it was a
+    # literal, and supplement.docx ships in the submission package, so the
+    # rejecting journal's name would have gone to the next one. The title
+    # comes from the manuscript and the journal from the same qc entry.
+    (P/'supplement.md').write_text('# Supplementary material\n\n'+s.splitlines()[0][2:]+'\n\n'+qc['journal']+' | Shuji Yamamoto\n\nInstitute of One, LISIT Co., Ltd., Tokyo 150-0044, Japan\n\nCorresponding author: yamamoto@lisit.jp\n\nComplete saved-output endpoints for the same 90 held-out phantoms in each acquisition condition. No additional model inference or training was performed for these tables.\n\n'+ '\n\n'.join(table_md(dict(v,title=f'Table S{i+1} '+v['title'])) for i,v in enumerate(supp)),encoding='utf-8')
     print(json.dumps(qc,indent=2))
     assert all(qc['checks'].values())
 if __name__=='__main__':main()

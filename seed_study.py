@@ -1,7 +1,6 @@
 """Does the localization dissociation survive a change of training seed?
 
-RPTE-D-26-00671 was rejected on 2026-12-06. Reviewer #2's first major comment asks
-whether the central contrast -- 79 of 300 particles matched at 1 MHz, full view, 20 dB
+A reviewer of the first submission asked whether the central contrast -- 79 of 300 particles matched at 1 MHz, full view, 20 dB
 reference SNR against 0 of 300 at 40 dB, at candidate-map threshold 0.5 -- persists
 across training runs with different random initialisations and minibatch orders, with
 the phantom data and the splits held fixed. The manuscript says in section 2.5 that no
@@ -213,8 +212,8 @@ def main() -> int:
 
     summary = {
         "question": ("does the matched-particle contrast between 1 MHz full-view 20 dB "
-                     "and 40 dB survive a change of training seed? Reviewer #2, major "
-                     "comment 1, RPTE-D-26-00671, 2026-12-06"),
+                     "and 40 dB survive a change of training seed? Raised by a "
+                     "reviewer of the first submission"),
         "held_fixed": ("phantoms, acquisitions, splits, train-only normalisation, "
                        "architecture, Adam 0.001, batch 8, 30 epochs, validation-best "
                        "checkpoint, threshold 0.5, 150 um matching radius"),

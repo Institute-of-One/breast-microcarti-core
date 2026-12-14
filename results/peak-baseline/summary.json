@@ -11,7 +11,7 @@
     }
   },
   "written_utc": "2026-12-10T04:29:23.694318+00:00",
-  "question": "are usable localization cues already present in the input score images, before the learned candidate map? Reviewer #2, major comment 2, RPTE-D-26-00671",
+  "question": "are usable localization cues already present in the input score images, before the learned candidate map? raised by a reviewer of the first submission",
   "baseline": "strongest local maxima of the normalised matched-filter score image, 5-pixel neighbourhood, crossed two ways: clipped vs unclipped is whether the [-5, 5] clip of section 2.4 is applied, and oracle vs budget is whether the baseline may place five peaks per image, the true particle count the learned map is never told, or exactly as many as the learned map produced on that same image, so that neither side is paid in candidates",
   "clipped_is_what_the_pathway_receives": true,
   "matching_rule": "the published one-to-one 150 um assignment, imported from evaluate_full_study",

@@ -1,8 +1,8 @@
 """Figures added at revision: the images the submission never showed.
 
-Both reviewers of RPTE-D-26-00671 converged on one absence. Reviewer #1: "Not a
-single ultrasound image obtained from the numerical simulations is shown in the
-manuscript." Reviewer #2 asked for the input score images and the learned
+Both reviewers of the first submission converged on one absence: the manuscript
+showed no ultrasound image obtained from the numerical simulations at all. The
+second reviewer asked for the input score images and the learned
 candidate maps at the two reference SNRs with the true particle centres and the
 candidate centroids overlaid. The submission's four figures were a borrowed
 clinical mammogram, a schematic, bar charts and FROC curves.

@@ -2,7 +2,7 @@
 
 PRESPECIFIED BEFORE RUNNING, 2026-12-10.
 
-Hypothesis. The headline result of RPTE-D-26-00671 -- 60/60 positive phantoms
+Hypothesis. The headline result of the first submission -- 60/60 positive phantoms
 detected and 0/300 particles matched at 1 MHz, full view, 40 dB -- is caused by
 the shared preprocessing clip, not by the absence of localization information in
 the measurement.

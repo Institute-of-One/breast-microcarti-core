@@ -1,6 +1,6 @@
 {
   "written_utc": "2026-12-06T08:29:31.830330+00:00",
-  "why": "Reviewer #1 and Reviewer #2 of RPTE-D-26-00671 both asked for the simulated images and the learned candidate maps to be shown; neither appeared in the 28-page submission.",
+  "why": "Both reviewers of the first submission asked for the simulated images and the learned candidate maps to be shown; neither appeared in the 28-page submission.",
   "checkpoint": "xray_sr.pt",
   "checkpoint_epoch": 30,
   "retrained": false,

@@ -86,7 +86,7 @@ def main():
         p.add_run(f'Fig. {i} ').bold=True;p.add_run(rest).italic=True
         for r in p.runs:r.font.size=Pt(10)
     save_docx(d,P/'manuscript.docx')
-    d=newdoc();d.add_paragraph('Online Resource 1 Supplementary information','Title');prose(d,s.splitlines()[0][2:])
+    d=newdoc();d.add_paragraph('Supplementary material','Title');prose(d,s.splitlines()[0][2:])
     p=d.add_paragraph('Ultrasonics | Shuji Yamamoto\nInstitute of One, LISIT Co., Ltd., Tokyo 150-0044, Japan\nCorresponding author: yamamoto@lisit.jp')
     p.paragraph_format.line_spacing=1
     for r in p.runs:r.font.size=Pt(10)

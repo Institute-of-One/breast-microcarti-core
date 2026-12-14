@@ -1,5 +1,5 @@
 {
-  "question": "does the matched-particle contrast between 1 MHz full-view 20 dB and 40 dB survive a change of training seed? Reviewer #2, major comment 1, RPTE-D-26-00671, 2026-12-06",
+  "question": "does the matched-particle contrast between 1 MHz full-view 20 dB and 40 dB survive a change of training seed? raised by a reviewer of the first submission, 2026-12-06",
   "held_fixed": "phantoms, acquisitions, splits, train-only normalisation, architecture, Adam 0.001, batch 8, 30 epochs, validation-best checkpoint, threshold 0.5, 150 um matching radius",
   "varied": "torch and numpy seed, which sets initialisation and minibatch order",
   "seeds_fixed_before_running": [

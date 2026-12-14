@@ -7,7 +7,7 @@ Concept DOI (always resolves to the newest version): https://doi.org/10.5281/zen
 Issued version DOIs: v0.1.0 https://doi.org/10.5281/zenodo.24329146, v0.2.0 https://doi.org/10.5281/zenodo.25034088.
 Zenodo issues a version DOI at the moment it archives a release, so the DOI of the release being prepared cannot be written inside that release. It is recorded in paper/release.json, which is what the manuscript cites.
 
-Public software/results release authorized and completed. The manuscript was submitted to Radiological Physics and Technology on 18 November 2026 and rejected after review on 6 December 2026; it is being prepared for Ultrasonics (Elsevier). The following notes include historical pilot stages.
+Public software/results release authorized and completed. The manuscript is prepared for journal submission and has not been accepted. Which journal it is with, and what any of them has decided, is the author's submission history rather than a fact about this software or these results; this file is published, and is also shipped inside the saved-result package that goes to the journal, so it does not carry that history. The following notes include historical pilot stages.
 
 # Ultrasound microcalcification cluster study
 

@@ -1,4 +1,4 @@
-"""Assemble a deterministic, local-only Online Resource 2 without model execution.
+"""Assemble the deterministic, local-only saved-result package without model execution.
 
 The manuscript's data-availability statement says what this archive contains.
 It said the seed-study, peak-detection and clip-ablation results and scripts
@@ -9,7 +9,7 @@ refuses to write the archive when any of it is absent.
 
 The header text is built from release.json and the manuscript's own title for
 the same reason. Typed in by hand, it still named the previous title, the
-journal that rejected the paper, v0.1.0's DOI as the only DOI, and said the
+journal it was then with, v0.1.0's DOI as the only DOI, and said the
 manuscript had not been submitted.
 """
 from pathlib import Path
@@ -72,12 +72,14 @@ def main():
     release = json.loads((ROOT / 'paper/release.json').read_text(encoding='utf-8'))
     title = (ROOT / 'paper/manuscript.template.md').read_text(
         encoding='utf-8').splitlines()[0].lstrip('# ').strip()
-    instructions = f'''Online Resource 2 saved-result reproducibility
+    # This archive is submitted with the paper AND published on Zenodo, so
+    # anything written here reaches the journal and the public. The earlier
+    # version named a journal and what it had decided,
+    # which is the author's submission history and not a fact about the data.
+    instructions = f'''Saved-result reproducibility package
 
 Article: {title}
-Journal: prepared for Ultrasonics, not yet submitted there; previously submitted
-to Radiological Physics and Technology on 18 November 2026 and rejected after
-review on 6 December 2026
+Status: prepared for journal submission; not yet accepted
 Author: Shuji Yamamoto
 Institute of One, LISIT Co., Ltd., Tokyo 150-0044, Japan
 Corresponding author: yamamoto@lisit.jp
