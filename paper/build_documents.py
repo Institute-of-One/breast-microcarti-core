@@ -3,6 +3,7 @@ from pathlib import Path
 import json,re
 from docx import Document
 from revision_numbers import revision_tables
+from docx_determinism import save as save_docx
 from docx.shared import Inches,Pt,RGBColor
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -84,7 +85,7 @@ def main():
         head,rest=caption.split(' ',2)[0:2],caption.split(' ',2)[2]
         p.add_run(f'Fig. {i} ').bold=True;p.add_run(rest).italic=True
         for r in p.runs:r.font.size=Pt(10)
-    d.save(P/'manuscript.docx')
+    save_docx(d,P/'manuscript.docx')
     d=newdoc();d.add_paragraph('Online Resource 1 Supplementary information','Title');prose(d,s.splitlines()[0][2:])
     p=d.add_paragraph('Ultrasonics | Shuji Yamamoto\nInstitute of One, LISIT Co., Ltd., Tokyo 150-0044, Japan\nCorresponding author: yamamoto@lisit.jp')
     p.paragraph_format.line_spacing=1
@@ -93,5 +94,5 @@ def main():
     for i,t in enumerate(json.loads((P/'data/supplement-tables.json').read_text(encoding='utf8'))):
         if i:d.add_page_break()
         addtable(d,t,f'Table S{i+1}')
-    d.save(P/'supplement.docx')
+    save_docx(d,P/'supplement.docx')
 if __name__=='__main__':main()

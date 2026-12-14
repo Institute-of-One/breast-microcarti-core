@@ -1,14 +1,14 @@
 cff-version: 1.2.0
 message: "Please cite the concept DOI below, which always resolves to the newest version, or the version DOI of the release you used. Zenodo issues a version DOI at the moment it archives a release, so a release cannot state its own; issued so far: v0.1.0 10.5281/zenodo.24329146, v0.2.0 10.5281/zenodo.25034088, v0.2.1 10.5281/zenodo.25051715."
 type: software
-title: "Ultrasound microcalcification cluster imaging: dynamic-range truncation, not the acoustics, dissociates detection from localization"
+title: "Ultrasound microcalcification cluster imaging: particle-position measurement, and a preprocessing dynamic-range clip that removes localization while cluster-presence classification stays perfect"
 authors:
   - family-names: Yamamoto
     given-names: Shuji
     affiliation: "Institute of One, LISIT Co., Ltd., Tokyo 150-0044, Japan"
     orcid: "https://orcid.org/0000-0001-9211-1071"
-version: 0.2.1
-date-released: 2026-12-10
+version: 0.2.2
+date-released: 2026-12-15
 license: MIT
 repository-code: "https://github.com/Institute-of-One/breast-microcarti-core"
 doi: "10.5281/zenodo.24329145"

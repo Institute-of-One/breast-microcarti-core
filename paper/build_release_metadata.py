@@ -19,6 +19,7 @@ resolves to the newest version, and lists the version DOIs already issued.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 P = Path(__file__).resolve().parent
@@ -103,7 +104,21 @@ doi: "%s"
 """ % (issued, meta["archive_title"], version, meta["release_date"],
        meta["concept_doi"])
 
+    # pyproject is the one version a reader can see with pip, and it is the one
+    # nothing generated: it still said 0.1.0 at v0.2.0, v0.2.1 and, until this
+    # was added, v0.2.2, while .zenodo.json derived its version from the tag.
+    # Zenodo cannot correct a minted record, so the two must not drift.
     written = []
+    pyproject = checkout / "pyproject.toml"
+    if pyproject.exists():
+        text = pyproject.read_text(encoding="utf-8")
+        patched, n = re.subn(r'(?m)^version\s*=\s*"[^"]*"',
+                             'version = "%s"' % version, text, count=1)
+        if n != 1:
+            raise SystemExit("pyproject.toml has no single version line to set")
+        if patched != text:
+            pyproject.write_text(patched, encoding="utf-8")
+        written.append(pyproject)
     target = checkout / ".zenodo.json"
     target.write_bytes((json.dumps(zenodo, indent=2, ensure_ascii=False)
                         + "\n").encode("utf-8"))

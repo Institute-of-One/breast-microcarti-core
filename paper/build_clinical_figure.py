@@ -33,7 +33,7 @@ def main():
         ax.axis('off'); ax.text(.02,.98,f'({chr(97+k)})',transform=ax.transAxes,ha='left',va='top',fontsize=10,color='white',bbox={'facecolor':'black','edgecolor':'none','pad':2})
     n=5/spacing[1]; axes[1].plot([20,20+n],[roi.shape[0]-30]*2,color='white',lw=2)
     axes[1].text(20,roi.shape[0]-40,'5 mm',color='white',fontsize=8,va='bottom')
-    fig.savefig(paper/'figures/Figure1.png',dpi=600,bbox_inches='tight'); fig.savefig(paper/'figures/Figure1.pdf',bbox_inches='tight'); plt.close(fig)
+    fig.savefig(paper/'figures/Figure1.png',dpi=600,bbox_inches='tight'); fig.savefig(paper/'figures/Figure1.pdf',bbox_inches='tight',metadata={'CreationDate':None}); plt.close(fig)
     provenance=json.loads((paper/'sources/clinical-illustration-provenance.json').read_text())
     provenance['display_processing']={'roi_xyxy':[x0,y0,x1,y1],'full_window':[0,4095],
         'roi_window':[float(lo),float(hi)],'roi_window_rule':'raw ROI 1st to 99.7th percentiles',
@@ -46,4 +46,4 @@ def main():
 if __name__=='__main__':
     t=time.perf_counter()
     try: main()
-    finally: budget.record('cpu_public_clinical_figure_display',time.perf_counter()-t)
+    finally: budget.record_editorial('cpu_public_clinical_figure_display',time.perf_counter()-t)

@@ -47,11 +47,17 @@ def export(paths):
     word.DisplayAlerts = 0
     made = []
     try:
+        # Background repagination is what makes a figure-heavy export hang; it is
+        # an Application option, not a Document one, so it is set once here.
+        word.Options.Pagination = False
         for path in paths:
-            # Background repagination is what makes a figure-heavy export hang;
-            # it is an Application option, not a Document one.
-            word.Options.Pagination = False
-            document = word.Documents.Open(str(path), ReadOnly=False)
+            # Read-only, because exporting never needs to write the document.
+            # Opened read-write, the second and later documents of one Word
+            # session failed with "this file is read-only so it cannot be saved
+            # over" (error 24635) and nothing was verified, while each of the
+            # six exported fine on its own. Nothing here should be able to
+            # modify a source document in the first place.
+            document = word.Documents.Open(str(path), ReadOnly=True)
             try:
                 pdf = path.with_suffix(".pdf")
                 document.ExportAsFixedFormat(

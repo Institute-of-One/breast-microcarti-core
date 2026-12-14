@@ -105,11 +105,38 @@ def clip_figure() -> None:
                   extent=EXTENT)
         ax.plot(truth[:, 0] * 1e3, truth[:, 1] * 1e3, "o", mfc="none", mec=TRUTH,
                 mew=1.1, ms=9)
-        # clip_on=False: in the clipped panel every peak lands on the saturated
-        # plateau at the image border, and a half-drawn marker there reads as a
-        # rendering fault rather than as the result.
-        ax.plot(marks[:, 0] * 1e3, marks[:, 1] * 1e3, "x", color=UNMATCHED,
-                mew=1.4, ms=6, clip_on=False)
+        # In the clipped panel the five strongest maxima are five adjacent
+        # pixels in a single row on the saturated border: once 24 % of the image
+        # sits at the ceiling there is no peak left to find, so the detector
+        # returns a run of tied pixels at the edge. Drawn as overlapping crosses
+        # hanging off the frame that reads as a rendering fault -- the author
+        # reported it as one -- so they are kept inside the axes and the panel
+        # says in words what the run of markers is.
+        y_mm = marks[:, 1] * 1e3 if len(marks) else np.array([])
+        edge = bool(len(marks)) and float(np.max(np.abs(y_mm))) > HALF - 0.1
+        if edge:
+            # The five maxima are one row of adjacent pixels pinned to the
+            # border. At true scale that is a few pixels of red against the
+            # frame, which reads as a rendering fault. Mark the run with a bar
+            # at its real position and label it just inside the panel.
+            x_mm = marks[:, 0] * 1e3
+            maxima_y = float(np.mean(y_mm))
+            # Clear of the "n of 5 within 150 um" line, which sits in the same
+            # band at the other side of the panel.
+            inside = maxima_y + (0.62 if maxima_y < 0 else -0.62)
+            ax.plot([float(np.min(x_mm)) - 0.08, float(np.max(x_mm)) + 0.08],
+                    [maxima_y, maxima_y], "-", color=UNMATCHED, lw=2.2,
+                    solid_capstyle="butt", clip_on=True)
+            ax.plot([float(np.mean(x_mm))] * 2, [inside, maxima_y], "-",
+                    color=UNMATCHED, lw=0.8, clip_on=True)
+            ax.text(float(np.mean(x_mm)), inside,
+                    "all 5 maxima lie here:\nadjacent pixels on the\nsaturated border",
+                    color=UNMATCHED, fontsize=6.2, ha="center",
+                    va="top" if maxima_y < 0 else "bottom",
+                    path_effects=[pe.withStroke(linewidth=1.6, foreground="black")])
+        else:
+            ax.plot(marks[:, 0] * 1e3, y_mm, "x", color=UNMATCHED,
+                    mew=1.1, ms=4.5, clip_on=True)
         scale_bar(ax)
         ax.text(-HALF + 0.25, -HALF + 0.35, "%d of 5 within 150 µm" % hits(marks),
                 color="white", fontsize=6.5, va="top", ha="left",
@@ -173,13 +200,18 @@ def clip_figure() -> None:
     F.mkdir(exist_ok=True)
     for ext in ("png", "pdf"):
         fig.savefig(F / ("the-clip." + ext),
-                    dpi=600 if ext == "png" else None, bbox_inches="tight")
+                    dpi=600 if ext == "png" else None, bbox_inches="tight",
+                    metadata=None if ext == "png" else {"CreationDate": None})
     plt.close(fig)
     print("wrote %s  (phantom %d, %s)"
           % (F / "the-clip.png", peak["figure_panels"]["phantom_id"], condition))
 
 
 def main() -> int:
+    # clip_figure() was defined and never called: the clip figure had been made
+    # by hand once and no build regenerated it, so an edit to its code changed
+    # nothing on disk and the reproducibility check never exercised it.
+    clip_figure()
     data = np.load(D / "map-panels.npz")
     meta = json.loads((D / "map-panels.json").read_text(encoding="utf-8"))
     panels = {(p["condition_index"], p["pattern"]): p for p in meta["panels"]}
@@ -282,7 +314,8 @@ def main() -> int:
     F.mkdir(exist_ok=True)
     for ext in ("png", "pdf"):
         fig.savefig(F / ("maps-and-images." + ext),
-                    dpi=600 if ext == "png" else None, bbox_inches="tight")
+                    dpi=600 if ext == "png" else None, bbox_inches="tight",
+                    metadata=None if ext == "png" else {"CreationDate": None})
     plt.close(fig)
     print("wrote %s" % (F / "maps-and-images.png"))
     print("rows: 1 MHz full view at 20 dB (top) and 40 dB (bottom); "

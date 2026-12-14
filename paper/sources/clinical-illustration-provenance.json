@@ -66,7 +66,6 @@
     "annotation_alignment": "same dimensions; source version 3 correspondence, not new registration validation",
     "no_generative_editing": true,
     "new_patient_or_model_inference": false,
-    "visual_check_required": true,
-    "visual_check_completed": "Source DICOM preview, annotation, derived Figure 1, and Word/PDF figure page inspected"
+    "visual_check_required": true
   }
 }

@@ -5,6 +5,8 @@ figure in the text is typed by hand. CPU only; no model imports. The sources are
 results/seed-study/summary.json      (six training seeds, seed_study.py)
 results/peak-baseline/summary.json   (peak detection, four arms, peak_baseline.py)
 results/clip-ablation/summary.json   (the causal test, clip_ablation.py)
+results/clip-ablation/detection.json (what the test did to detection,
+                                      clip_ablation_detection.py)
 
 The peak-detection arms are crossed two ways and the distinction matters, so the
 names keep both axes: clipped/unclipped is whether section 2.4's [-5, 5] clip is
@@ -31,7 +33,37 @@ def _read(p):
 def _sources():
     return (_read(R / "seed-study/summary.json"),
             _read(R / "peak-baseline/summary.json"),
-            _read(R / "clip-ablation/summary.json"))
+            _read(R / "clip-ablation/summary.json"),
+            _read(R / "clip-ablation/detection.json"))
+
+
+def _det(detection, arm, condition):
+    """One arm's detection endpoints for one condition, by its printed name."""
+    for row in detection["arms"][arm]["by_condition"]:
+        if row["condition"] == condition:
+            return row
+    raise KeyError(condition)
+
+
+def _auc_moves(detection):
+    """How presence AUC moved when the clip was removed, to three decimals.
+
+    Three decimals is the manuscript's own reporting precision for AUC, so the
+    counts here are counts of changes a reader of Table 2 could see.
+    """
+    unchanged = up = 0
+    down = []
+    for a, b in zip(detection["arms"]["clipped"]["by_condition"],
+                    detection["arms"]["no_clip"]["by_condition"]):
+        x, y = round(a["presence_auc"], 3), round(b["presence_auc"], 3)
+        if y == x:
+            unchanged += 1
+        elif y > x:
+            up += 1
+        else:
+            down.append((a["condition"], x, y))
+    worst = min(down, key=lambda d: d[2] - d[1]) if down else ("", 0.0, 0.0)
+    return (unchanged, up, len(down), (worst[1], worst[2]), worst[0])
 
 
 def release_check():
@@ -193,7 +225,7 @@ def _spread(seed):
 
 
 def revision_values() -> dict:
-    seed, peak, ablation = _sources()
+    seed, peak, ablation, detection = _sources()
     panels = _read(P / "data/map-panels.json")["unmatched_candidate_distances"]
     release, _ = release_check()
     # The headline condition's detection AUC: evaluation index 2 is 1 MHz, full
@@ -288,6 +320,24 @@ def revision_values() -> dict:
         "noclip_validation_loss": "%.3f" % ablation["arms"]["no_clip"][
             "best_validation_loss"],
         "ablation_verdict_seed": str(ablation["seed"]),
+
+        # --- what the causal test did to the OTHER endpoint --------------
+        # The paper exists to separate detection from localization, so the
+        # intervention has to be read on both. Inference only, same two
+        # checkpoints; the clipped arm reproduces the published AUC exactly.
+        "noclip_auc_head": "%.3f" % _det(detection, "no_clip", HEAD)["presence_auc"],
+        "clip_auc_head": "%.3f" % _det(detection, "clipped", HEAD)["presence_auc"],
+        "noclip_sens_head": "%.3f" % _det(detection, "no_clip", HEAD)[
+            "sensitivity_at_validation_5pct_fpr"],
+        "clip_sens_head": "%.3f" % _det(detection, "clipped", HEAD)[
+            "sensitivity_at_validation_5pct_fpr"],
+        "noclip_fpr_head": "%.3f" % _det(detection, "no_clip", HEAD)["test_fpr"],
+        "clip_fpr_head": "%.3f" % _det(detection, "clipped", HEAD)["test_fpr"],
+        "auc_unchanged_cells": str(_auc_moves(detection)[0]),
+        "auc_up_cells": str(_auc_moves(detection)[1]),
+        "auc_down_cells": str(_auc_moves(detection)[2]),
+        "auc_down_worst": "%.3f to %.3f" % _auc_moves(detection)[3],
+        "auc_down_where": _auc_moves(detection)[4],
         "release_tag": release["cited_tag"],
         "release_doi": release["cited_version_doi"],
     }
@@ -322,7 +372,7 @@ def revision_values() -> dict:
 
 def revision_tables() -> list:
     """Two tables, appended after the three the frozen study already produced."""
-    seed, peak, ablation = _sources()
+    seed, peak, ablation, detection = _sources()
     conditions = ablation["conditions"]
     spread = _spread(seed)
 
@@ -356,7 +406,8 @@ def revision_tables() -> list:
                   "six training seeds"),
         "headers": ["Condition", "Pixels at the clip ceiling (%)",
                     "With the clip", "Six seeds with the clip",
-                    "Clip removed", "Outside the seed range"],
+                    "Clip removed", "Outside the seed range",
+                    "Presence AUC with the clip", "Presence AUC clip removed"],
         "rows": [],
         "note": ("Matched particles of 300 at the prespecified threshold 0.5. "
                  "The clipped arm reuses the seed-%d checkpoint, which reproduces "
@@ -366,7 +417,11 @@ def revision_tables() -> list:
                  "six-seed range is the reference distribution: an effect inside "
                  "it is not distinguishable from the variation a change of seed "
                  "produces. Best validation loss was %s with the clip and %s "
-                 "without it."
+                 "without it. The two AUC columns are the same two checkpoints "
+                 "evaluated for presence detection, by inference only and under "
+                 "the published definition; the clipped arm reproduces the "
+                 "published AUC of Table 2 exactly, so the comparison is "
+                 "between the arms and not between two evaluations."
                  % (ablation["seed"],
                     "%.3f" % ablation["arms"]["clipped"]["best_validation_loss"],
                     "%.3f" % ablation["arms"]["no_clip"]["best_validation_loss"])),
@@ -384,7 +439,9 @@ def revision_tables() -> list:
         clip["rows"].append([
             c, "%.1f" % peak["per_condition"][c]["percent_pixels_at_clip_ceiling"],
             ablation["arms"]["clipped"]["matched_by_condition"][i], band,
-            value, verdict])
+            value, verdict,
+            "%.3f" % _det(detection, "clipped", c)["presence_auc"],
+            "%.3f" % _det(detection, "no_clip", c)["presence_auc"]])
 
     return [peaks, clip]
 

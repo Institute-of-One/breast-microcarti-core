@@ -21,7 +21,7 @@ def main():
     plt.rcParams.update({'font.size':9,'pdf.fonttype':42,'svg.fonttype':'none','axes.spines.top':False,'axes.spines.right':False})
     def save(fig,n):
         n+=1  # Figure 1 is the authorized public clinical illustration.
-        fig.savefig(F/f'Figure{n}.png',dpi=600,bbox_inches='tight'); fig.savefig(F/f'Figure{n}.pdf',bbox_inches='tight'); plt.close(fig)
+        fig.savefig(F/f'Figure{n}.png',dpi=600,bbox_inches='tight'); fig.savefig(F/f'Figure{n}.pdf',bbox_inches='tight',metadata={'CreationDate':None}); plt.close(fig)
     fig,ax=plt.subplots(figsize=(7.1,4.4)); ax.set(xlim=(0,10),ylim=(0,7)); ax.axis('off')
     def box(x,y,w,h,text):
         ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=.06',facecolor='white',edgecolor='.3',lw=.8)); ax.text(x+w/2,y+h/2,text,ha='center',va='center',fontsize=8)
@@ -110,4 +110,4 @@ def main():
 if __name__=='__main__':
     start=time.perf_counter()
     try: main()
-    finally: budget.record('cpu_manuscript_figures_tables',time.perf_counter()-start)
+    finally: budget.record_editorial('cpu_manuscript_figures_tables',time.perf_counter()-start)

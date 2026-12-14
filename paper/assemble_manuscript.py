@@ -13,16 +13,38 @@ def table_md(t):
     return '**'+t['title']+'**\n\n| '+' | '.join(t['headers'])+' |\n| '+' | '.join(['---']*len(t['headers']))+' |\n'+''.join('| '+' | '.join(map(str,r))+' |\n' for r in t['rows'])+'\n'+t['note']+'\n'
 def main():
     e=read(ROOT/'results/full-study/evaluation.json'); a=read(ROOT/'results/publication-task-audit/paired-task-audit.json'); pf=read(ROOT/'results/full-study/preflight.json')
+    # The accounting below is the ORIGINAL study's compute budget, and the
+    # manuscript says so: all reported numerical comparisons for the original
+    # endpoints were completed before 18 November 2026. The ledger, however, is
+    # still appended to -- build_figures_tables and build_clinical_figure write
+    # their own cpu_* phases into it on every run -- and this function reads the
+    # whole file. So each rebuild of the manuscript raised the compute the
+    # manuscript reports about itself: 17.18 became 17.19 device-hours and the
+    # 24-hour ceiling margin fell from 6.82 to 6.81, purely from drawing the
+    # figures again. It also meant the manuscript was not reproducible, so no
+    # review could ever stay bound to a snapshot of it.
+    # Honouring the stated cutoff fixes both: it reproduces the published 17.18
+    # exactly, and editorial work done later cannot inflate it.
+    ORIGINAL_STUDY_CUTOFF='2026-11-18'
     ledger=[json.loads(s) for s in (ROOT/'results/full-study/resource.jsonl').read_text(encoding='utf-8').splitlines() if s.strip()]
+    ledger=[r for r in ledger if r['at_utc']<ORIGINAL_STUDY_CUTOFF]
     phases=collections.defaultdict(float)
     for r in ledger: phases[r['phase']]+=r['device_seconds']
-    accounted=(1800+sum(phases.values()))/3600
+    # A flat allowance for host work that was never ledgered. It is a fixed
+    # reserve, not a measurement, and the manuscript now says so and says how
+    # big it is: a reader adding up Section 3.3 cannot otherwise reach the
+    # total Section 2.8 reports.
+    UNLEDGERED_RESERVE_SECONDS=1800
+    recorded=sum(phases.values())
+    accounted=(UNLEDGERED_RESERVE_SECONDS+recorded)/3600
     t={}; t['preflight_full_error']=f"{pf['full20_vs_prior_relative_l2']:.2g}"; t['preflight_limited_error']=f"{pf['limited20_vs_cpu_relative_l2']:.2g}"
     for m in ('direct','enhanced','xray_sr'):
         tr=read(ROOT/f'results/full-study/{m}-training.json'); name='sr' if m=='xray_sr' else m
         t[f'train_{name}_seconds']=f"{tr['wall_seconds']:.1f}"
         t[f'{name}_parameters']=str(tr['parameters'])
-    t.update(accounted_hours=f'{accounted:.2f}',nominal_remaining=f'{24-accounted:.2f}',gpu_hours=f"{phases['gpu_reconstruction']/3600:.2f}",forward_hours=f"{phases['cpu_forward']/3600:.2f}",inference_seconds=f"{phases['gpu_test_inference_and_localization']:.1f}",statistics_seconds=f"{phases['cpu_statistics']:.1f}")
+    t.update(ledger_recorded_hours=f'{recorded/3600:.2f}',
+             reserve_minutes=f'{UNLEDGERED_RESERVE_SECONDS//60:d}',
+             accounted_hours=f'{accounted:.2f}',nominal_remaining=f'{24-accounted:.2f}',gpu_hours=f"{phases['gpu_reconstruction']/3600:.2f}",forward_hours=f"{phases['cpu_forward']/3600:.2f}",inference_seconds=f"{phases['gpu_test_inference_and_localization']:.1f}",statistics_seconds=f"{phases['cpu_statistics']:.1f}")
     for label,i in [('full20',4),('limited20',5),('full40',6),('limited40',7)]:
         c=e['conditions'][i]
         for m in ('direct','enhanced','xray_sr'):

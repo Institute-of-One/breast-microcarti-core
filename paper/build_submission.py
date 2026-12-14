@@ -22,6 +22,7 @@ from docx import Document
 from docx.shared import Pt, RGBColor
 
 from revision_numbers import revision_values, release_check
+from docx_determinism import save as save_docx
 
 P = Path(__file__).resolve().parent
 OUT = P / "submission-ultrasonics"
@@ -116,7 +117,7 @@ def plain(path, title, blocks):
         d.add_paragraph(block)
     d.core_properties.title = title
     d.core_properties.author = ""
-    d.save(path)
+    save_docx(d, path)
 
 
 def _blockers(from_checks, archive_findings):
